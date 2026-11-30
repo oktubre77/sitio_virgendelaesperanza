@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santo Rosario guiado: cómo se reza y misterios del día | Peregrinos de la Esperanza</title>
+    <meta name="description" content="Rezá el Santo Rosario paso a paso desde el celular, con los misterios de cada día y su cita bíblica. Cómo se reza, las oraciones completas y su historia.">
+    <link rel="canonical" href="https://www.peregrinosdelaesperanza.org/santo-rosario/">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2C3E50">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Peregrinos de la Esperanza">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:url" content="https://www.peregrinosdelaesperanza.org/santo-rosario/">
+    <meta property="og:title" content="Santo Rosario guiado">
+    <meta property="og:description" content="Rezá el Rosario paso a paso, con los misterios del día.">
+    <meta property="og:image" content="https://www.peregrinosdelaesperanza.org/og-peregrinos.jpg">
+    <meta property="og:image:alt" content="Logo de Peregrinos de la Esperanza, Jubileo 2025.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Santo Rosario guiado">
+    <meta name="twitter:description" content="Rezá el Rosario paso a paso, con los misterios del día.">
+    <meta name="twitter:image" content="https://www.peregrinosdelaesperanza.org/og-peregrinos.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.peregrinosdelaesperanza.org/" },
+        { "@type": "ListItem", "position": 2, "name": "Santo Rosario", "item": "https://www.peregrinosdelaesperanza.org/santo-rosario/" }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Santo Rosario guiado",
+      "url": "https://www.peregrinosdelaesperanza.org/santo-rosario/",
+      "inLanguage": "es-AR",
+      "isPartOf": { "@type": "WebSite", "name": "Peregrinos de la Esperanza", "url": "https://www.peregrinosdelaesperanza.org/" },
+      "about": { "@type": "Thing", "name": "Santo Rosario", "sameAs": "https://es.wikipedia.org/wiki/Rosario_(catolicismo)" }
+    }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #F8F5F0; color: #2C3E50; font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Merriweather', serif; }
+        .bg-azul-profundo { background-color: #2C3E50; }
+        .text-azul-profundo { color: #2C3E50; }
+        .bg-dorado-ocre { background-color: #B08D57; }
+        .text-dorado-ocre { color: #B08D57; }
+        .border-dorado-ocre { border-color: #B08D57; }
+        .bg-crema-suave { background-color: #F8F5F0; }
+        .nav-link { position: relative; transition: color 0.3s; }
+        .nav-link.active, .nav-link:hover { color: #B08D57; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 50%; transform: translateX(-50%); background-color: #B08D57; transition: width 0.3s ease-in-out; }
+        .nav-link.active::after { width: 100%; }
+        .oracion p + p { margin-top: .6em; }
+        #guia { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; color: #fff; background: radial-gradient(circle at 50% 0%, #2f5f94 0%, #1b3a62 45%, #14284a 100%); }
+        #guia.abierta { display: flex; }
+        #g-cuerpo { flex: 1; overflow-y: auto; min-height: 0; }
+        #g-texto { font-size: calc(1.2rem * var(--tam, 1)); line-height: 1.65; }
+        #guia button:focus-visible, main button:focus-visible, main summary:focus-visible { outline: 3px solid #F0D79A; outline-offset: 2px; }
+        .g-cuenta { width: .85rem; height: .85rem; border-radius: 50%; border: 2px solid #F0D79A; }
+        .g-cuenta.hecha { background: #F0D79A; }
+    </style>
+</head>
+<body class="antialiased">
+<header id="header" class="bg-azul-profundo text-white shadow-lg sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 md:px-6 py-3 md:py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center gap-2.5 md:gap-3 font-bold font-serif tracking-wider leading-tight">
+                <img src="/icon.png" alt="" aria-hidden="true" width="48" height="48"
+                     class="w-10 h-10 md:w-12 md:h-12 rounded-full shrink-0">
+                <span class="text-base md:hidden">Peregrinos de la Esperanza</span>
+                <span class="hidden md:flex md:flex-col leading-tight">
+                    <span class="text-xl lg:text-2xl">Peregrinos de la Esperanza</span>
+                    <span class="text-xs font-normal tracking-normal text-white/70" style="font-family: 'Open Sans', sans-serif;">Misión de las comunidades de Hurlingham</span>
+                </span>
+            </a>
+            <nav class="hidden md:flex space-x-5 lg:space-x-7 items-center">
+                <a href="/#inicio" class="nav-link">Inicio</a>
+                <a href="/#avisos" class="nav-link">Avisos</a>
+                <a href="/#vaticano" class="nav-link">Vaticano</a>
+                <a href="/pastoral-de-calle/" class="nav-link">Pastoral de Calle</a>
+                <a href="/#lectio" class="nav-link">Lectio del Día</a>
+                <a href="/caritas/" class="nav-link">Cáritas</a>
+                <a href="/#donaciones" class="nav-link bg-dorado-ocre text-white px-4 py-2 rounded-full hover:bg-opacity-90 transition-colors">Donaciones</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden p-2" aria-label="Abrir menú">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-4 6h4" />
+                </svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-azul-profundo">
+            <a href="/#inicio" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Inicio</a>
+            <a href="/#avisos" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Avisos</a>
+            <a href="/#vaticano" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Vaticano</a>
+            <a href="/pastoral-de-calle/" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Pastoral de Calle</a>
+            <a href="/#lectio" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Lectio del Día</a>
+            <a href="/caritas/" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Cáritas</a>
+            <a href="/santo-rosario/" class="block py-3 px-6 text-center bg-gray-700" aria-current="page">Santo Rosario</a>
+            <a href="/carlo-acutis/" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">San Carlo Acutis</a>
+            <a href="/san-francisco-de-asis/" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">San Francisco de Asís</a>
+            <a href="/cadena-de-favores/" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Cadena de favores</a>
+            <a href="/#donaciones" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Donaciones</a>
+        </div>
+    </header>
+    <nav aria-label="Migas de pan" class="container mx-auto px-4 md:px-6 pt-4 text-sm text-gray-500">
+        <a href="/" class="hover:text-dorado-ocre">Inicio</a>
+        <span class="mx-1">›</span>
+        <span class="text-azul-profundo font-semibold">Santo Rosario</span>
+    </nav>
+    <main class="pb-16 md:pb-0">
+        <section class="pb-10 md:pb-20 bg-white">
+            <div class="relative w-full overflow-hidden shadow-xl mb-8 md:mb-12" style="height: 220px; background-image: radial-gradient(circle at 80% 32%, rgba(240,222,170,0.42) 0%, rgba(240,222,170,0) 44%), linear-gradient(135deg, #14284a 0%, #25507f 55%, #5b8dbf 100%);">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
+                <div class="absolute inset-0 flex flex-col justify-center px-5 md:px-20">
+                    <span class="inline-block w-max bg-dorado-ocre text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2 md:mb-4">Con María, mirando a Jesús</span>
+                    <h1 class="text-2xl md:text-5xl font-bold text-white mb-1 md:mb-3 drop-shadow-lg leading-tight">Santo Rosario</h1>
+                    <p class="text-sm md:text-2xl text-white/90 drop-shadow font-medium">Rezalo paso a paso, donde estés</p>
+                </div>
+            </div>
+            <div class="container mx-auto px-4 md:px-6">
+                <!-- REZAR AHORA -->
+                <div id="rezar" class="max-w-3xl mx-auto bg-crema-suave rounded-xl shadow-md p-6 md:p-10 mb-12 md:mb-16 text-center scroll-mt-28">
+                    <p class="text-sm font-semibold uppercase tracking-widest text-gray-600 mb-2" id="r-hoy">Los misterios de hoy</p>
+                    <h2 class="text-2xl md:text-4xl font-bold text-azul-profundo mb-6" id="r-nombre">Rezar ahora</h2>
+                    <button type="button" id="r-empezar" class="bg-azul-profundo text-white px-6 py-3 rounded-full font-bold hover:bg-opacity-90 transition-colors text-lg w-full sm:w-auto">Empezar a rezar</button>
+                    <button type="button" id="r-seguir" class="hidden border-2 border-dorado-ocre text-azul-profundo px-6 py-3 rounded-full font-bold w-full sm:w-auto mt-3 sm:mt-0 sm:ml-3">Seguir donde quedé</button>
+                    <div class="mt-6 text-left max-w-md mx-auto space-y-4">
+                        <div><label for="r-elegir" class="block text-sm font-semibold mb-1">Rezar otros misterios</label>
+                        <select id="r-elegir" class="w-full rounded-lg border border-gray-300 p-3 bg-white"><option value="gozosos">Misterios gozosos (lunes y sábado)</option><option value="luminosos">Misterios luminosos (jueves)</option><option value="dolorosos">Misterios dolorosos (martes y viernes)</option><option value="gloriosos">Misterios gloriosos (miércoles y domingo)</option></select></div>
+                        <label class="flex items-center gap-3 text-sm"><input type="checkbox" id="r-let" class="w-5 h-5"> Agregar las letanías al final</label>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-5">Lleva unos 20 minutos. No hace falta tener un rosario en la mano: la página cuenta las avemarías.</p>
+                    <noscript><p class="mt-4">Más abajo están los misterios y las oraciones completas para rezarlo.</p></noscript>
+                </div>
+                <!-- COMO SE REZA -->
+                <div id="como" class="max-w-5xl mx-auto mb-12 md:mb-16 scroll-mt-28">
+                    <h2 class="text-xl md:text-3xl font-bold text-azul-profundo mb-6">Cómo se reza</h2>
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <svg viewBox="0 0 400 480" class="w-full max-w-xs mx-auto" role="img" aria-label="Dibujo de un rosario: cinco decenas de cuentas chicas separadas por cuentas grandes, y un tramo final con la cruz"><circle cx="200" cy="170" r="140" fill="none" stroke="#B08D57" stroke-width="1.5" opacity=".5"/><path d="M200 310 L200 412" stroke="#B08D57" stroke-width="1.5" opacity=".5"/><circle cx="158.9" cy="303.8" r="5" fill="#2C3E50"/><circle cx="144.8" cy="298.7" r="5" fill="#2C3E50"/><circle cx="131.3" cy="292.0" r="5" fill="#2C3E50"/><circle cx="118.7" cy="283.9" r="5" fill="#2C3E50"/><circle cx="106.9" cy="274.6" r="5" fill="#2C3E50"/><circle cx="96.3" cy="264.0" r="5" fill="#2C3E50"/><circle cx="86.8" cy="252.4" r="5" fill="#2C3E50"/><circle cx="78.6" cy="239.8" r="5" fill="#2C3E50"/><circle cx="71.8" cy="226.4" r="5" fill="#2C3E50"/><circle cx="66.5" cy="212.3" r="5" fill="#2C3E50"/><circle cx="62.8" cy="197.8" r="8" fill="#B08D57"/><circle cx="60.6" cy="182.9" r="5" fill="#2C3E50"/><circle cx="60.0" cy="167.9" r="5" fill="#2C3E50"/><circle cx="61.0" cy="152.9" r="5" fill="#2C3E50"/><circle cx="63.7" cy="138.2" r="5" fill="#2C3E50"/><circle cx="67.9" cy="123.7" r="5" fill="#2C3E50"/><circle cx="73.6" cy="109.9" r="5" fill="#2C3E50"/><circle cx="80.7" cy="96.7" r="5" fill="#2C3E50"/><circle cx="89.3" cy="84.3" r="5" fill="#2C3E50"/><circle cx="99.1" cy="72.9" r="5" fill="#2C3E50"/><circle cx="110.1" cy="62.7" r="5" fill="#2C3E50"/><circle cx="122.1" cy="53.7" r="8" fill="#B08D57"/><circle cx="135.0" cy="46.0" r="5" fill="#2C3E50"/><circle cx="148.6" cy="39.8" r="5" fill="#2C3E50"/><circle cx="162.9" cy="35.0" r="5" fill="#2C3E50"/><circle cx="177.6" cy="31.8" r="5" fill="#2C3E50"/><circle cx="192.5" cy="30.2" r="5" fill="#2C3E50"/><circle cx="207.5" cy="30.2" r="5" fill="#2C3E50"/><circle cx="222.4" cy="31.8" r="5" fill="#2C3E50"/><circle cx="237.1" cy="35.0" r="5" fill="#2C3E50"/><circle cx="251.4" cy="39.8" r="5" fill="#2C3E50"/><circle cx="265.0" cy="46.0" r="5" fill="#2C3E50"/><circle cx="277.9" cy="53.7" r="8" fill="#B08D57"/><circle cx="289.9" cy="62.7" r="5" fill="#2C3E50"/><circle cx="300.9" cy="72.9" r="5" fill="#2C3E50"/><circle cx="310.7" cy="84.3" r="5" fill="#2C3E50"/><circle cx="319.3" cy="96.7" r="5" fill="#2C3E50"/><circle cx="326.4" cy="109.9" r="5" fill="#2C3E50"/><circle cx="332.1" cy="123.7" r="5" fill="#2C3E50"/><circle cx="336.3" cy="138.2" r="5" fill="#2C3E50"/><circle cx="339.0" cy="152.9" r="5" fill="#2C3E50"/><circle cx="340.0" cy="167.9" r="5" fill="#2C3E50"/><circle cx="339.4" cy="182.9" r="5" fill="#2C3E50"/><circle cx="337.2" cy="197.8" r="8" fill="#B08D57"/><circle cx="333.5" cy="212.3" r="5" fill="#2C3E50"/><circle cx="328.2" cy="226.4" r="5" fill="#2C3E50"/><circle cx="321.4" cy="239.8" r="5" fill="#2C3E50"/><circle cx="313.2" cy="252.4" r="5" fill="#2C3E50"/><circle cx="303.7" cy="264.0" r="5" fill="#2C3E50"/><circle cx="293.1" cy="274.6" r="5" fill="#2C3E50"/><circle cx="281.3" cy="283.9" r="5" fill="#2C3E50"/><circle cx="268.7" cy="292.0" r="5" fill="#2C3E50"/><circle cx="255.2" cy="298.7" r="5" fill="#2C3E50"/><circle cx="241.1" cy="303.8" r="5" fill="#2C3E50"/><path d="M200 296 L214 312 L200 330 L186 312 Z" fill="#B08D57"/><circle cx="200" cy="346" r="8" fill="#B08D57"/><circle cx="200" cy="364" r="5" fill="#2C3E50"/><circle cx="200" cy="379" r="5" fill="#2C3E50"/><circle cx="200" cy="394" r="5" fill="#2C3E50"/><circle cx="200" cy="411" r="8" fill="#B08D57"/><path d="M200 428 L200 474 M182 442 L218 442" stroke="#2C3E50" stroke-width="8" stroke-linecap="round"/></svg>
+                        <ol class="list-decimal pl-5 space-y-3 text-gray-700 leading-relaxed">
+                            <li><strong>Empezamos</strong> con la señal de la cruz, el pésame, «Dios mío, ven en mi auxilio» y el Gloria. En algunos lugares se empieza con el Credo.</li>
+                            <li><strong>Anunciamos el misterio</strong>, leemos un pasaje de la Biblia y hacemos un momento de silencio.</li>
+                            <li>En la <strong>cuenta grande</strong> rezamos un Padrenuestro.</li>
+                            <li>En las <strong>diez cuentas chicas</strong>, diez avemarías, pensando en el misterio.</li>
+                            <li>Cerramos la decena con el <strong>Gloria</strong> y una jaculatoria.</li>
+                            <li>Repetimos lo mismo en los <strong>cinco misterios</strong> del día.</li>
+                            <li><strong>Terminamos</strong> rezando por las intenciones del Papa, la Salve y, si queremos, las letanías.</li>
+                        </ol>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed mt-6">El Rosario no es repetir por repetir: mientras los labios rezan, el corazón recorre con María la vida de Jesús. San Juan Pablo II recomendaba leer la Palabra y hacer silencio en cada misterio, sin apuro.</p>
+                </div>
+                <!-- MISTERIOS -->
+                <div id="misterios" class="max-w-5xl mx-auto mb-12 md:mb-16 scroll-mt-28">
+                    <h2 class="text-xl md:text-3xl font-bold text-azul-profundo mb-6">Los veinte misterios, con su Palabra</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <article class="bg-crema-suave rounded-lg shadow-md p-6">
+                            <h3 class="text-lg font-bold text-azul-profundo">Misterios gozosos</h3>
+                            <p class="text-sm text-gray-600 mb-4">Lunes y sábado</p>
+                            <ol class="list-decimal pl-5 space-y-3 text-gray-700">
+                                <li><strong>La Encarnación del Hijo de Dios</strong> <span class="text-sm text-gray-600">(Lc 1,26-38)</span><br><em class="text-sm">«Yo soy la servidora del Señor, que se cumpla en mí lo que has dicho.»</em></li>
+                                <li><strong>La Visitación de María a su prima Isabel</strong> <span class="text-sm text-gray-600">(Lc 1,39-45)</span><br><em class="text-sm">«¡Tú eres bendita entre todas las mujeres y bendito es el fruto de tu vientre!»</em></li>
+                                <li><strong>El Nacimiento de Jesús en Belén</strong> <span class="text-sm text-gray-600">(Lc 2,1-20)</span><br><em class="text-sm">«María dio a luz a su Hijo primogénito, lo envolvió en pañales y lo acostó en un pesebre.»</em></li>
+                                <li><strong>La Presentación de Jesús en el Templo</strong> <span class="text-sm text-gray-600">(Lc 2,22-38)</span><br><em class="text-sm">«Mis ojos han visto la salvación que preparaste delante de todos los pueblos.»</em></li>
+                                <li><strong>El Niño Jesús perdido y hallado en el Templo</strong> <span class="text-sm text-gray-600">(Lc 2,41-52)</span><br><em class="text-sm">«¿Por qué me buscaban? ¿No sabían que yo debo ocuparme de los asuntos de mi Padre?»</em></li>
+                            </ol>
+                        </article>
+                        <article class="bg-crema-suave rounded-lg shadow-md p-6">
+                            <h3 class="text-lg font-bold text-azul-profundo">Misterios luminosos</h3>
+                            <p class="text-sm text-gray-600 mb-4">Jueves</p>
+                            <ol class="list-decimal pl-5 space-y-3 text-gray-700">
+                                <li><strong>El Bautismo de Jesús en el Jordán</strong> <span class="text-sm text-gray-600">(Mt 3,13-17)</span><br><em class="text-sm">«Este es mi Hijo muy querido, en quien tengo puesta toda mi predilección.»</em></li>
+                                <li><strong>Las bodas de Caná</strong> <span class="text-sm text-gray-600">(Jn 2,1-12)</span><br><em class="text-sm">«Hagan todo lo que él les diga.»</em></li>
+                                <li><strong>El anuncio del Reino de Dios y la llamada a la conversión</strong> <span class="text-sm text-gray-600">(Mc 1,14-15)</span><br><em class="text-sm">«El tiempo se ha cumplido: el Reino de Dios está cerca. Conviértanse y crean en la Buena Noticia.»</em></li>
+                                <li><strong>La Transfiguración del Señor</strong> <span class="text-sm text-gray-600">(Mt 17,1-8)</span><br><em class="text-sm">«Su rostro resplandecía como el sol y sus vestiduras se volvieron blancas como la luz.»</em></li>
+                                <li><strong>La institución de la Eucaristía</strong> <span class="text-sm text-gray-600">(Mt 26,26-29)</span><br><em class="text-sm">«Tomen y coman, esto es mi Cuerpo.»</em></li>
+                            </ol>
+                        </article>
+                        <article class="bg-crema-suave rounded-lg shadow-md p-6">
+                            <h3 class="text-lg font-bold text-azul-profundo">Misterios dolorosos</h3>
+                            <p class="text-sm text-gray-600 mb-4">Martes y viernes</p>
+                            <ol class="list-decimal pl-5 space-y-3 text-gray-700">
+                                <li><strong>La oración de Jesús en el Huerto</strong> <span class="text-sm text-gray-600">(Mt 26,36-46)</span><br><em class="text-sm">«Padre mío, si es posible, que pase lejos de mí este cáliz, pero no se haga mi voluntad, sino la tuya.»</em></li>
+                                <li><strong>La flagelación de Jesús</strong> <span class="text-sm text-gray-600">(Mt 27,26)</span><br><em class="text-sm">«Pilato puso en libertad a Barrabás; y a Jesús, después de haberlo hecho azotar, lo entregó para que fuera crucificado.»</em></li>
+                                <li><strong>La coronación de espinas</strong> <span class="text-sm text-gray-600">(Mt 27,27-31)</span><br><em class="text-sm">«Luego tejieron una corona de espinas y la colocaron sobre su cabeza.»</em></li>
+                                <li><strong>Jesús con la cruz a cuestas</strong> <span class="text-sm text-gray-600">(Jn 19,16-17; Mc 15,21-22)</span><br><em class="text-sm">«Jesús, cargando sobre sí la cruz, salió de la ciudad para dirigirse al lugar llamado «del Cráneo».»</em></li>
+                                <li><strong>La crucifixión y muerte de Jesús</strong> <span class="text-sm text-gray-600">(Lc 23,33-46)</span><br><em class="text-sm">«Padre, en tus manos encomiendo mi espíritu.»</em></li>
+                            </ol>
+                        </article>
+                        <article class="bg-crema-suave rounded-lg shadow-md p-6">
+                            <h3 class="text-lg font-bold text-azul-profundo">Misterios gloriosos</h3>
+                            <p class="text-sm text-gray-600 mb-4">Miércoles y domingo</p>
+                            <ol class="list-decimal pl-5 space-y-3 text-gray-700">
+                                <li><strong>La Resurrección del Señor</strong> <span class="text-sm text-gray-600">(Lc 24,1-12)</span><br><em class="text-sm">«¿Por qué buscan entre los muertos al que está vivo? No está aquí, ha resucitado.»</em></li>
+                                <li><strong>La Ascensión del Señor al cielo</strong> <span class="text-sm text-gray-600">(Mc 16,19-20)</span><br><em class="text-sm">«El Señor Jesús fue llevado al cielo y está sentado a la derecha de Dios.»</em></li>
+                                <li><strong>La venida del Espíritu Santo</strong> <span class="text-sm text-gray-600">(Hch 2,1-13)</span><br><em class="text-sm">«Todos quedaron llenos del Espíritu Santo.»</em></li>
+                                <li><strong>La Asunción de María al cielo</strong> <span class="text-sm text-gray-600">(Lc 1,48-49)</span><br><em class="text-sm">«En adelante todas las generaciones me llamarán feliz.»</em></li>
+                                <li><strong>La coronación de María como Reina de todo lo creado</strong> <span class="text-sm text-gray-600">(Ap 12,1)</span><br><em class="text-sm">«Una Mujer revestida del sol, con la luna bajo sus pies y una corona de doce estrellas en su cabeza.»</em></li>
+                            </ol>
+                        </article>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-4">Textos bíblicos: <em>El Libro del Pueblo de Dios</em>, en <a class="underline" href="https://www.vatican.va/archive/ESL0506/_INDEX.HTM" target="_blank" rel="noopener noreferrer">vatican.va</a>. La Asunción no está narrada en la Biblia: se medita con el Magníficat.</p>
+                </div>
+                <!-- ORACIONES -->
+                <div id="oraciones" class="max-w-3xl mx-auto mb-12 md:mb-16 scroll-mt-28">
+                    <h2 class="text-xl md:text-3xl font-bold text-azul-profundo mb-6">Las oraciones</h2>
+                    <div class="space-y-3">
+                        <details class="bg-crema-suave rounded-lg shadow-sm p-4"><summary class="font-bold cursor-pointer">Señal de la cruz</summary><div class="oracion text-gray-700 leading-relaxed mt-3"><p>Por la señal ✠ de la santa cruz, de nuestros ✠ enemigos líbranos, Señor, ✠ Dios nuestro.</p><p>En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.</p></div></details>
+                        <details class="bg-crema-suave rounded-lg shadow-sm p-4"><summary class="font-bold cursor-pointer">Pésame</summary><div class="oracion text-gray-700 leading-relaxed mt-3"><p>Pésame, Dios mío, y me arrepiento de todo corazón de haberte ofendido. Pésame por el infierno que merecí y por el cielo que perdí; pero mucho más me pesa porque, pecando, ofendí a un Dios tan bueno y tan grande como vos. Antes querría haber muerto que haberte ofendido, y propongo firmemente no pecar más y evitar todas las ocasiones próximas de pecado. Amén.</p></div></details>
+                        <details class="bg-crema-suave rounded-lg shadow-sm p-4"><summary class="font-bold cursor-pointer">Invocación inicial</summary><div class="oracion text-gray-700 leading-relaxed mt-3"><p>V. Dios mío, ven en mi auxilio.</p><p>R. Señor, date prisa en socorrerme.</p></div></details>
+                        <details class="bg-crema-suave rounded-lg shadow-sm p-4"><summary class="font-bold cursor-pointer">Padrenuestro</summary><div class="oracion text-gray-700 leading-relaxed mt-3"><p>Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo.</p><p>Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.</p></div></details>
+                        <details class="bg-crema-suave rounded-lg shadow-sm p-4"><summary class="font-bold cursor-pointer">Avemaría</summary><div class="oracion text-gray-700 leading-relaxed mt-3"><p>Dios te salve, María, llena eres de gracia, el Señor es contigo; bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.</p><p>Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.</p></div></details>
+                        <details class="bg-crema-suave rounded-lg shadow-sm p-4"><summary class="font-bold cursor-pointer">Gloria</summary><div class="oracion text-gray-700 leading-relaxed mt-3"><p>Gloria al Padre, y al Hijo, y al Espíritu Santo.</p><p>Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.</p></div></details>
+                        <details class="bg-crema-suave rounded-lg shadow-sm p-4"><summary class="font-bold cursor-pointer">Jaculatoria de Fátima</summary><div class="oracion text-gray-700 leading-relaxed mt-3"><p>Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, especialmente a las más necesitadas de tu misericordia.</p></div></details>
+                        <details class="bg-crema-suave rounded-lg shadow-sm p-4"><summary class="font-bold cursor-pointer">Salve</summary><div class="oracion text-gray-700 leading-relaxed mt-3"><p>Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve.</p><p>A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas.</p><p>Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro muéstranos a Jesús, fruto bendito de tu vientre.</p><p>¡Oh clementísima, oh piadosa, oh dulce Virgen María!</p><p>V. Ruega por nosotros, Santa Madre de Dios.</p><p>R. Para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo. Amén.</p></div></details>
+                        <details class="bg-crema-suave rounded-lg shadow-sm p-4"><summary class="font-bold cursor-pointer">Letanías de la Virgen</summary><div class="text-gray-700 leading-relaxed mt-3"><p class="mb-2">A cada invocación se responde: <strong>ruega por nosotros</strong>.</p><p>Santa María · Santa Madre de Dios · Santa Virgen de las vírgenes · Madre de Cristo · Madre de la Iglesia · Madre de misericordia · Madre de la divina gracia · Madre de la esperanza · Madre purísima · Madre castísima · Madre siempre virgen · Madre inmaculada · Madre amable · Madre admirable · Madre del buen consejo · Madre del Creador · Madre del Salvador · Virgen prudentísima · Virgen digna de veneración · Virgen digna de alabanza · Virgen poderosa · Virgen clemente · Virgen fiel · Espejo de justicia · Trono de la sabiduría · Causa de nuestra alegría · Vaso espiritual · Vaso digno de honor · Vaso insigne de devoción · Rosa mística · Torre de David · Torre de marfil · Casa de oro · Arca de la alianza · Puerta del cielo · Estrella de la mañana · Salud de los enfermos · Refugio de los pecadores · Consuelo de los migrantes · Consoladora de los afligidos · Auxilio de los cristianos · Reina de los ángeles · Reina de los patriarcas · Reina de los profetas · Reina de los apóstoles · Reina de los mártires · Reina de los confesores · Reina de las vírgenes · Reina de todos los santos · Reina concebida sin pecado original · Reina elevada al cielo · Reina del santísimo Rosario · Reina de la familia · Reina de la paz.</p></div></details>
+                    </div>
+                </div>
+                <!-- HISTORIA -->
+                <div id="historia" class="max-w-3xl mx-auto mb-12 md:mb-16 scroll-mt-28">
+                    <h2 class="text-xl md:text-3xl font-bold text-azul-profundo mb-6">Su historia</h2>
+                    <ol class="border-l-4 border-dorado-ocre pl-6 space-y-5 text-gray-700 leading-relaxed">
+                        <li><strong class="block text-azul-profundo">El salterio de los sencillos</strong>Los monjes rezaban los 150 salmos. Quienes no sabían leer los reemplazaban por 150 padrenuestros o avemarías, contados con cuentas o nudos.</li>
+                        <li><strong class="block text-azul-profundo">Siglo XIII · La tradición de santo Domingo</strong>Una tradición muy querida cuenta que la Virgen entregó el Rosario a santo Domingo de Guzmán. No hay documentos de su época que lo confirmen, pero su Orden fue la gran difusora de esta oración.</li>
+                        <li><strong class="block text-azul-profundo">Siglo XV · Toma forma</strong>El cartujo Domingo de Prusia unió las avemarías con la meditación de la vida de Jesús, y el dominico Alano de la Roca la difundió con las cofradías del Rosario.</li>
+                        <li><strong class="block text-azul-profundo">1569 · San Pío V</strong>Con la bula <em>Consueverunt Romani Pontifices</em> fijó la forma que llegó hasta nosotros.</li>
+                        <li><strong class="block text-azul-profundo">1571 · Lepanto</strong>El 7 de octubre, la victoria de Lepanto se atribuyó a la oración del Rosario. De ahí viene la fiesta de Nuestra Señora del Rosario, cada 7 de octubre.</li>
+                        <li><strong class="block text-azul-profundo">1883 · León XIII</strong>El 1 de septiembre publicó <em>Supremi apostolatus officio</em>. Por su insistencia se lo llamó «el Papa del Rosario».</li>
+                        <li><strong class="block text-azul-profundo">1917 · Fátima</strong>En las apariciones a los tres pastorcitos, la Virgen pidió rezar el Rosario todos los días por la paz.</li>
+                        <li><strong class="block text-azul-profundo">2002 · Los misterios luminosos</strong>San Juan Pablo II, en la carta <a class="underline" href="https://www.vatican.va/content/john-paul-ii/es/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html" target="_blank" rel="noopener noreferrer"><em>Rosarium Virginis Mariae</em></a> (16 de octubre), propuso cinco misterios sobre la vida pública de Jesús y llamó al Rosario «compendio del Evangelio».</li>
+                    </ol>
+                </div>
+                <div class="max-w-3xl mx-auto text-center">
+                    <a id="r-compartir" href="https://wa.me/?text=Recemos%20juntos%20el%20Santo%20Rosario%2C%20paso%20a%20paso%3A%20https%3A%2F%2Fwww.peregrinosdelaesperanza.org%2Fsanto-rosario%2F" target="_blank" rel="noopener noreferrer" class="inline-block text-white px-6 py-3 rounded-full font-bold" style="background-color:#0f7a3c">Compartir por WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- MODO GUIADO: ocupa toda la pantalla -->
+    <div id="guia" role="dialog" aria-modal="true" aria-label="Rosario guiado">
+        <div class="flex items-center justify-between gap-2 px-4 py-3">
+            <button type="button" id="g-salir" class="px-3 py-2 rounded-full bg-white/15 font-semibold text-sm">✕ Salir</button>
+            <p id="g-donde" class="text-sm text-center text-white/90"></p>
+            <div class="flex gap-1"><button type="button" id="g-menos" class="w-10 h-10 rounded-full bg-white/15 font-bold text-sm" aria-label="Letra más chica">A−</button><button type="button" id="g-mas" class="w-10 h-10 rounded-full bg-white/15 font-bold" aria-label="Letra más grande">A+</button></div>
+        </div>
+        <div class="h-1 bg-white/20"><div id="g-barra" class="h-1" style="background:#F0D79A;width:0"></div></div>
+        <div id="g-cuerpo"><div class="max-w-2xl mx-auto px-6 py-6 md:py-12" aria-live="polite">
+            <h2 id="g-titulo" tabindex="-1" class="text-2xl md:text-4xl font-bold mb-4 outline-none" style="color:#F0D79A"></h2>
+            <div id="g-cuentas" class="flex flex-wrap gap-2 mb-5" aria-hidden="true"></div>
+            <div id="g-texto" class="oracion"></div>
+        </div></div>
+        <div class="flex gap-3 px-4 pt-3" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));">
+            <button type="button" id="g-atras" class="px-5 py-4 rounded-full bg-white/15 font-bold disabled:opacity-40">Atrás</button>
+            <button type="button" id="g-sig" class="flex-1 px-5 py-4 rounded-full font-bold text-lg" style="background:#F0D79A;color:#14284a">Siguiente</button>
+        </div>
+    </div>
+<footer class="bg-azul-profundo text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="text-xl font-bold font-serif mb-1">Peregrinos de la Esperanza</h3>
+                    <p class="text-gray-400 text-xs uppercase tracking-widest font-semibold mb-3">Misión de las comunidades de Hurlingham</p>
+                    <ul class="text-gray-300 text-sm space-y-1 mb-4">
+                        <li>Parroquia Virgen de la Esperanza</li>
+                        <li>Capilla Santa Clara</li>
+                        <li>Parroquia San Pablo Apóstol</li>
+                        <li>Medalla Milagrosa</li>
+                        <li>Parroquia Sagrado Corazón de Jesús</li>
+                    </ul>
+                    <p class="text-gray-300">Arribeños 2466, Hurlingham, Provincia de Buenos Aires, Argentina</p>
+                    <p class="text-gray-300 mt-2"><span class="text-white font-semibold">Secretaría parroquial:</span> lunes de 10 a 12 hs, miércoles y viernes de 17 a 19 hs (desde el 9 de noviembre).
+                        Tel. <a href="tel:+5491121943106" class="hover:text-white underline-offset-2 hover:underline">11-2194-3106</a> (solo llamadas en horario de secretaría).</p>
+                    <p class="text-gray-300 mt-2"><a href="mailto:vesperanzahurlingham@gmail.com" class="hover:text-white underline-offset-2 hover:underline">vesperanzahurlingham@gmail.com</a></p>
+                    <p class="mt-4">
+                        <a href="https://catedraldemoron.org.ar/" target="_blank" rel="noopener noreferrer"
+                           class="text-gray-400 hover:text-dorado-ocre transition text-sm">
+                            Diócesis de Morón · Catedral de Morón ↗
+                        </a>
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold font-serif mb-4">Enlaces Rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/#inicio" class="text-gray-300 hover:text-dorado-ocre transition">Inicio</a></li>
+                        <li><a href="/#avisos" class="text-gray-300 hover:text-dorado-ocre transition">Avisos</a></li>
+                        <li><a href="/#vaticano" class="text-gray-300 hover:text-dorado-ocre transition">Vaticano</a></li>
+                        <li><a href="/pastoral-de-calle/" class="text-gray-300 hover:text-dorado-ocre transition">Pastoral de Calle</a></li>
+                        <li><a href="/#lectio" class="text-gray-300 hover:text-dorado-ocre transition">Lectio del Día</a></li>
+                        <li><a href="/caritas/" class="text-gray-300 hover:text-dorado-ocre transition">Cáritas</a></li>
+                        <li><a href="/santo-rosario/" class="text-gray-300 hover:text-dorado-ocre transition">Santo Rosario</a></li>
+                        <li><a href="/carlo-acutis/" class="text-gray-300 hover:text-dorado-ocre transition">San Carlo Acutis</a></li>
+                        <li><a href="/san-francisco-de-asis/" class="text-gray-300 hover:text-dorado-ocre transition">San Francisco de Asís</a></li>
+                        <li><a href="/cadena-de-favores/" class="text-gray-300 hover:text-dorado-ocre transition">Cadena de favores</a></li>
+                        <li><a href="/#donaciones" class="text-gray-300 hover:text-dorado-ocre transition">Donaciones</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold font-serif mb-4">Seguinos</h3>
+                    <a href="https://www.instagram.com/peregrinosdelaesperanza2026" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-dorado-ocre text-white px-4 py-2 rounded-full font-bold text-sm hover:bg-opacity-90 transition-colors mb-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>
+                        @peregrinosdelaesperanza2026
+                    </a>
+                    <p class="text-gray-400 text-xs uppercase tracking-widest font-semibold mb-3">Comunidad Virgen de la Esperanza</p>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="https://www.facebook.com/virgendelaesperanza" class="text-gray-300 hover:text-dorado-ocre transition flex items-center gap-1" target="_blank" rel="noopener noreferrer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="blue" class="bi bi-facebook" viewBox="0 0 16 16">
+  <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+</svg><b>Facebook</b>
+                        </a>
+                        <a href="https://www.instagram.com/pquiavirgendelaesperanzaok/" class="text-gray-300 hover:text-dorado-ocre transition flex items-center gap-1" target="_blank" rel="noopener noreferrer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+</svg> <b>Instagram</b>
+                        </a>
+                        <a href="https://www.youtube.com/@pquia.virgendelaesperanza2180" class="text-gray-300 hover:text-dorado-ocre transition flex items-center gap-1" target="_blank" rel="noopener noreferrer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="red" class="bi bi-youtube" viewBox="0 0 16 16">
+  <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/>
+</svg> <b>YouTube</b>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400 text-sm">
+                <p>&copy; <span id="footer-year"></span> Peregrinos de la Esperanza — Comunidad Virgen de la Esperanza y Santa Clara de Asís.</p>
+            </div>
+        </div>
+    </footer>
+    <a href="https://wa.me/5491121909764?text=Hola%2C%20quiero%20consultar%20para%20sumarme%20como%20voluntario%20o%20hacer%20una%20donaci%C3%B3n" target="_blank" rel="noopener noreferrer"
+       aria-label="WhatsApp: consultas para sumarse como voluntario o donar"
+       title="WhatsApp: solo consultas para sumarse como voluntario o donar"
+       class="fixed bottom-24 right-4 md:bottom-8 md:right-6 z-50 w-14 h-14 flex items-center justify-center rounded-full shadow-xl transition-transform hover:scale-110 active:scale-95"
+       style="background-color: #25D366;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="white" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+        </svg>
+    </a>
+    <a href="/#donaciones"
+       aria-label="Hacer una donación"
+       class="hidden md:flex fixed bottom-8 right-24 z-50 items-center gap-2 bg-dorado-ocre text-white px-5 py-3 rounded-full shadow-xl font-bold text-sm hover:bg-opacity-90 transition-all hover:scale-105 active:scale-95">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/>
+        </svg>
+        Donar ahora
+    </a>
+        <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+        <div class="grid grid-cols-5 h-16">
+            <a href="/#inicio" class="flex flex-col items-center justify-center gap-0.5 active:bg-gray-100 transition-colors">
+                <span class="text-gray-400 text-xl">🏠</span>
+                <span class="text-gray-400 text-xs font-semibold">Inicio</span>
+            </a>
+            <a href="/#avisos" class="flex flex-col items-center justify-center gap-0.5 active:bg-gray-100 transition-colors">
+                <span class="text-gray-400 text-xl">🔔</span>
+                <span class="text-gray-400 text-xs font-semibold">Avisos</span>
+            </a>
+            <a href="/pastoral-de-calle/" class="flex flex-col items-center justify-center gap-0.5 active:bg-gray-100 transition-colors">
+                <span class="text-gray-400 text-xl">🗺️</span>
+                <span class="text-gray-400 text-xs font-semibold">Pastoral</span>
+            </a>
+            <a href="/#caritas" class="flex flex-col items-center justify-center gap-0.5 active:bg-gray-100 transition-colors">
+                <span class="text-gray-400 text-xl">🤝</span>
+                <span class="text-gray-400 text-xs font-semibold">Cáritas</span>
+            </a>
+            <a href="/#donaciones" class="flex flex-col items-center justify-center gap-0.5 active:bg-gray-100 transition-colors">
+                <span class="text-gray-400 text-xl">💖</span>
+                <span class="text-gray-400 text-xs font-semibold">Donar</span>
+            </a>
+        </div>
+    </nav>
+    <script>
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        if (btn && menu) btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+        const anio = document.getElementById('footer-year');
+        if (anio) anio.textContent = new Date().getFullYear();
+    </script>
+    <script>
+    // ROSARIO GUIADO. Arma la lista de pasos del dia y los muestra de a uno.
+    // No envia nada: el avance se recuerda solo en este dispositivo.
+    (function () {
+        const MISTERIOS = [{"id":"gozosos","nombre":"Misterios gozosos","dias":"Lunes y sábado","lista":[["La Encarnación del Hijo de Dios","Lc 1,26-38","Yo soy la servidora del Señor, que se cumpla en mí lo que has dicho.","Lc 1,38"],["La Visitación de María a su prima Isabel","Lc 1,39-45","¡Tú eres bendita entre todas las mujeres y bendito es el fruto de tu vientre!","Lc 1,42"],["El Nacimiento de Jesús en Belén","Lc 2,1-20","María dio a luz a su Hijo primogénito, lo envolvió en pañales y lo acostó en un pesebre.","Lc 2,7"],["La Presentación de Jesús en el Templo","Lc 2,22-38","Mis ojos han visto la salvación que preparaste delante de todos los pueblos.","Lc 2,30-31"],["El Niño Jesús perdido y hallado en el Templo","Lc 2,41-52","¿Por qué me buscaban? ¿No sabían que yo debo ocuparme de los asuntos de mi Padre?","Lc 2,49"]]},{"id":"luminosos","nombre":"Misterios luminosos","dias":"Jueves","lista":[["El Bautismo de Jesús en el Jordán","Mt 3,13-17","Este es mi Hijo muy querido, en quien tengo puesta toda mi predilección.","Mt 3,17"],["Las bodas de Caná","Jn 2,1-12","Hagan todo lo que él les diga.","Jn 2,5"],["El anuncio del Reino de Dios y la llamada a la conversión","Mc 1,14-15","El tiempo se ha cumplido: el Reino de Dios está cerca. Conviértanse y crean en la Buena Noticia.","Mc 1,15"],["La Transfiguración del Señor","Mt 17,1-8","Su rostro resplandecía como el sol y sus vestiduras se volvieron blancas como la luz.","Mt 17,2"],["La institución de la Eucaristía","Mt 26,26-29","Tomen y coman, esto es mi Cuerpo.","Mt 26,26"]]},{"id":"dolorosos","nombre":"Misterios dolorosos","dias":"Martes y viernes","lista":[["La oración de Jesús en el Huerto","Mt 26,36-46","Padre mío, si es posible, que pase lejos de mí este cáliz, pero no se haga mi voluntad, sino la tuya.","Mt 26,39"],["La flagelación de Jesús","Mt 27,26","Pilato puso en libertad a Barrabás; y a Jesús, después de haberlo hecho azotar, lo entregó para que fuera crucificado.","Mt 27,26"],["La coronación de espinas","Mt 27,27-31","Luego tejieron una corona de espinas y la colocaron sobre su cabeza.","Mt 27,29"],["Jesús con la cruz a cuestas","Jn 19,16-17; Mc 15,21-22","Jesús, cargando sobre sí la cruz, salió de la ciudad para dirigirse al lugar llamado «del Cráneo».","Jn 19,17"],["La crucifixión y muerte de Jesús","Lc 23,33-46","Padre, en tus manos encomiendo mi espíritu.","Lc 23,46"]]},{"id":"gloriosos","nombre":"Misterios gloriosos","dias":"Miércoles y domingo","lista":[["La Resurrección del Señor","Lc 24,1-12","¿Por qué buscan entre los muertos al que está vivo? No está aquí, ha resucitado.","Lc 24,5-6"],["La Ascensión del Señor al cielo","Mc 16,19-20","El Señor Jesús fue llevado al cielo y está sentado a la derecha de Dios.","Mc 16,19"],["La venida del Espíritu Santo","Hch 2,1-13","Todos quedaron llenos del Espíritu Santo.","Hch 2,4"],["La Asunción de María al cielo","Lc 1,48-49","En adelante todas las generaciones me llamarán feliz.","Lc 1,48"],["La coronación de María como Reina de todo lo creado","Ap 12,1","Una Mujer revestida del sol, con la luna bajo sus pies y una corona de doce estrellas en su cabeza.","Ap 12,1"]]}];
+        const O = {"senal":["Señal de la cruz","Por la señal ✠ de la santa cruz, de nuestros ✠ enemigos líbranos, Señor, ✠ Dios nuestro.\nEn el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén."],"pesame":["Pésame","Pésame, Dios mío, y me arrepiento de todo corazón de haberte ofendido. Pésame por el infierno que merecí y por el cielo que perdí; pero mucho más me pesa porque, pecando, ofendí a un Dios tan bueno y tan grande como vos. Antes querría haber muerto que haberte ofendido, y propongo firmemente no pecar más y evitar todas las ocasiones próximas de pecado. Amén."],"invoca":["Invocación inicial","V. Dios mío, ven en mi auxilio.\nR. Señor, date prisa en socorrerme."],"padre":["Padrenuestro","Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo.\nDanos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén."],"ave":["Avemaría","Dios te salve, María, llena eres de gracia, el Señor es contigo; bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén."],"gloria":["Gloria","Gloria al Padre, y al Hijo, y al Espíritu Santo.\nComo era en el principio, ahora y siempre, por los siglos de los siglos. Amén."],"fatima":["Jaculatoria de Fátima","Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, especialmente a las más necesitadas de tu misericordia."],"salve":["Salve","Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve.\nA ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas.\nEa, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro muéstranos a Jesús, fruto bendito de tu vientre.\n¡Oh clementísima, oh piadosa, oh dulce Virgen María!\nV. Ruega por nosotros, Santa Madre de Dios.\nR. Para que seamos dignos de alcanzar las promesas de nuestro Señor Jesucristo. Amén."]};
+        const LETANIAS = ["Santa María","Santa Madre de Dios","Santa Virgen de las vírgenes","Madre de Cristo","Madre de la Iglesia","Madre de misericordia","Madre de la divina gracia","Madre de la esperanza","Madre purísima","Madre castísima","Madre siempre virgen","Madre inmaculada","Madre amable","Madre admirable","Madre del buen consejo","Madre del Creador","Madre del Salvador","Virgen prudentísima","Virgen digna de veneración","Virgen digna de alabanza","Virgen poderosa","Virgen clemente","Virgen fiel","Espejo de justicia","Trono de la sabiduría","Causa de nuestra alegría","Vaso espiritual","Vaso digno de honor","Vaso insigne de devoción","Rosa mística","Torre de David","Torre de marfil","Casa de oro","Arca de la alianza","Puerta del cielo","Estrella de la mañana","Salud de los enfermos","Refugio de los pecadores","Consuelo de los migrantes","Consoladora de los afligidos","Auxilio de los cristianos","Reina de los ángeles","Reina de los patriarcas","Reina de los profetas","Reina de los apóstoles","Reina de los mártires","Reina de los confesores","Reina de las vírgenes","Reina de todos los santos","Reina concebida sin pecado original","Reina elevada al cielo","Reina del santísimo Rosario","Reina de la familia","Reina de la paz"];
+        // Domingo = 0. Distribucion de Rosarium Virginis Mariae, n. 38.
+        const POR_DIA = ['gloriosos', 'gozosos', 'dolorosos', 'gloriosos', 'luminosos', 'dolorosos', 'gozosos'];
+        const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+        const ORD = ['Primer', 'Segundo', 'Tercer', 'Cuarto', 'Quinto'];
+        const CLAVE = 'rosario-avance';
+        const $ = id => document.getElementById(id);
+        const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+        const guardar = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* sin guardado */ } };
+        const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        const par = s => s.split('\n').map(x => '<p>' + esc(x) + '</p>').join('');
+
+        const hoy = new Date();
+        const fecha = hoy.toLocaleDateString('en-CA');
+        const idHoy = POR_DIA[hoy.getDay()];
+        const buscar = id => MISTERIOS.find(m => m.id === id) || MISTERIOS[0];
+        let pasos = [], i = 0, actual = idHoy, conLet = false, bloqueo = null, tam = parseFloat(leer('rosario-letra')) || 1;
+
+        function armar(id, letanias) {
+            const m = buscar(id), p = [];
+            const o = (k, donde, extra) => p.push(Object.assign({ t: O[k][0], h: par(O[k][1]), donde }, extra));
+            o('senal', 'Comienzo'); o('pesame', 'Comienzo'); o('invoca', 'Comienzo'); o('gloria', 'Comienzo');
+            p.push({ t: 'Por quién rezamos', h: '<p>Hacé un momento de silencio y poné en manos de María a las personas y las intenciones que traés hoy.</p>', donde: 'Comienzo' });
+            m.lista.forEach((x, n) => {
+                const d = ORD[n] + ' misterio';
+                p.push({ t: ORD[n] + ' misterio: ' + x[0], h: '<p><em>«' + esc(x[2]) + '»</em> (' + x[3] + ')</p><p>Para leer entero: ' + esc(x[1]) + '.</p><p>Silencio.</p>', donde: d });
+                o('padre', d);
+                for (let a = 1; a <= 10; a++) o('ave', d, { t: 'Avemaría ' + a + ' de 10', n: a });
+                o('gloria', d); o('fatima', d);
+            });
+            p.push({ t: 'Por las intenciones del Papa', h: '<p>Rezamos por las intenciones del Papa: un Padrenuestro, un Avemaría y un Gloria.</p>' + par(O.padre[1]) + par(O.ave[1]) + par(O.gloria[1]), donde: 'Final' });
+            o('salve', 'Final');
+            if (letanias) p.push({ t: 'Letanías de la Virgen', donde: 'Final', h:
+                '<p>Señor, ten piedad. <strong>Señor, ten piedad.</strong></p><p>Cristo, ten piedad. <strong>Cristo, ten piedad.</strong></p><p>Señor, ten piedad. <strong>Señor, ten piedad.</strong></p>' +
+                '<p>Dios, Padre celestial, <strong>ten piedad de nosotros.</strong></p><p>Dios Hijo, Redentor del mundo, <strong>ten piedad de nosotros.</strong></p><p>Dios, Espíritu Santo, <strong>ten piedad de nosotros.</strong></p><p>Santísima Trinidad, un solo Dios, <strong>ten piedad de nosotros.</strong></p>' +
+                LETANIAS.map(l => '<p>' + l + ', <strong>ruega por nosotros.</strong></p>').join('') +
+                '<p>Cordero de Dios, que quitas el pecado del mundo, <strong>perdónanos, Señor.</strong></p><p>Cordero de Dios, que quitas el pecado del mundo, <strong>escúchanos, Señor.</strong></p><p>Cordero de Dios, que quitas el pecado del mundo, <strong>ten misericordia de nosotros.</strong></p>' });
+            p.push({ t: 'Señal de la cruz', h: '<p>En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.</p><p>Gracias por rezar con nosotros. Que María, Madre de la Esperanza, te acompañe.</p>', donde: 'Final' });
+            return p;
+        }
+
+        function mostrar() {
+            const p = pasos[i];
+            $('g-titulo').textContent = p.t;
+            $('g-texto').innerHTML = p.h;
+            $('g-donde').textContent = p.donde;
+            $('g-cuentas').innerHTML = p.n ? Array.from({ length: 10 }, (_, k) => '<span class="g-cuenta' + (k < p.n ? ' hecha' : '') + '"></span>').join('') : '';
+            $('g-barra').style.width = (100 * (i + 1) / pasos.length) + '%';
+            $('g-atras').disabled = i === 0;
+            $('g-sig').textContent = i === pasos.length - 1 ? 'Terminar' : 'Siguiente';
+            $('g-cuerpo').scrollTop = 0;
+            guardar(CLAVE, JSON.stringify({ fecha, id: actual, i, conLet }));
+        }
+        // Mantiene la pantalla encendida mientras se reza, si el celular lo permite.
+        async function despierta() { try { if (navigator.wakeLock) bloqueo = await navigator.wakeLock.request('screen'); } catch (e) { /* no disponible */ } }
+        function abrir(id, letanias, desde) {
+            actual = id; conLet = letanias; pasos = armar(id, letanias);
+            i = Math.min(Math.max(desde | 0, 0), pasos.length - 1);
+            $('guia').classList.add('abierta');
+            document.body.style.overflow = 'hidden';
+            mostrar(); $('g-titulo').focus(); despierta();
+        }
+        function cerrar() {
+            $('guia').classList.remove('abierta');
+            document.body.style.overflow = '';
+            if (bloqueo) { bloqueo.release().catch(() => {}); bloqueo = null; }
+            refrescar(); $('r-empezar').focus();
+        }
+        function siguiente() {
+            if (i < pasos.length - 1) { i++; mostrar(); }
+            else { guardar(CLAVE, null); cerrar(); }
+        }
+        function atras() { if (i > 0) { i--; mostrar(); } }
+        function previo() {
+            try { const a = JSON.parse(leer(CLAVE)); return a && a.fecha === fecha && a.i > 0 && MISTERIOS.some(m => m.id === a.id) ? a : null; } catch (e) { return null; }
+        }
+        function refrescar() { $('r-seguir').classList.toggle('hidden', !previo()); }
+        function letra() { $('g-texto').style.setProperty('--tam', tam); guardar('rosario-letra', String(tam)); }
+        function elegido() {
+            const id = $('r-elegir').value;
+            $('r-nombre').textContent = buscar(id).nombre;
+            $('r-hoy').textContent = id === idHoy ? 'Hoy, ' + DIAS[hoy.getDay()] + ', rezamos' : 'Elegiste rezar';
+        }
+
+        $('r-elegir').value = idHoy;
+        $('r-elegir').addEventListener('change', elegido);
+        $('r-empezar').addEventListener('click', () => abrir($('r-elegir').value, $('r-let').checked, 0));
+        $('r-seguir').addEventListener('click', () => { const a = previo(); if (a) abrir(a.id, !!a.conLet, a.i); });
+        $('g-sig').addEventListener('click', siguiente);
+        $('g-atras').addEventListener('click', atras);
+        $('g-salir').addEventListener('click', cerrar);
+        $('g-mas').addEventListener('click', () => { tam = Math.min(2, +(tam + 0.15).toFixed(2)); letra(); });
+        $('g-menos').addEventListener('click', () => { tam = Math.max(0.85, +(tam - 0.15).toFixed(2)); letra(); });
+        document.addEventListener('keydown', e => {
+            if (!$('guia').classList.contains('abierta')) return;
+            if (e.key === 'ArrowRight') siguiente();
+            else if (e.key === 'ArrowLeft') atras();
+            else if (e.key === 'Escape') cerrar();
+            else if (e.key === 'Tab') {
+                // El foco no se escapa a la pagina de atras.
+                const f = [...$('guia').querySelectorAll('button:not(:disabled)')];
+                const a = document.activeElement;
+                if (e.shiftKey && (a === f[0] || !f.includes(a))) { e.preventDefault(); f[f.length - 1].focus(); }
+                else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+            }
+        });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden && $('guia').classList.contains('abierta')) despierta(); });
+        letra(); elegido(); refrescar();
+    })();
+    </script>
+    <!-- Vercel Web Analytics: estadisticas de visitas sin cookies. Se activa en el panel de Vercel (pestana Analytics). -->
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
