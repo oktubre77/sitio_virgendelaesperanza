@@ -802,6 +802,28 @@
         // pantalla.
         const avisosFallbackData = [
             {
+                // Adviento 2026, ciclo B. Evangelio del III domingo: Jn 1,6-8.19-28.
+                // Texto del Leccionario argentino (El Libro del Pueblo de Dios).
+                // Se ve desde ya hasta el sabado 19; el domingo 20 lo reemplaza el siguiente.
+                title: 'Domingo de Gaudete: la alegría de Jesús entre nosotros',
+                date: 'III Domingo de Adviento - domingo 13 de diciembre',
+                content: '«En medio de ustedes hay alguien al que ustedes no conocen» (Jn 1,26). Encendemos la vela rosa: una propuesta para vivir la semana en familia.',
+                fullContent: '<p><em>«Yo soy una voz que grita en el desierto: Allanen el camino del Señor… En medio de ustedes hay alguien al que ustedes no conocen»</em> (Jn 1,23.26).</p><p>El <strong>III Domingo de Adviento</strong> se llama <strong>Gaudete</strong>, «alégrense», y por eso encendemos la <strong>vela rosa</strong> de la corona. Evangelio del domingo: <strong>Juan 1,6-8.19-28</strong>.</p><p>Juan el Bautista no es la luz: es testigo de la luz. No se pone en el centro, señala a Otro. Y anuncia algo que nos llena de alegría: Jesús ya está entre nosotros, aunque muchas veces no lo reconozcamos. Está en la mesa de casa, en el vecino, en el que sufre.</p><p><strong>En familia esta semana</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>Oración:</strong> el domingo enciendan la vela rosa y lean juntos el Evangelio. Que cada uno cuente dónde descubrió a Jesús en estos días.</li><li><strong>Caridad:</strong> elijan a una persona concreta, alguien solo o enfermo, para visitar o llamar antes de Navidad.</li></ul>',
+                image: '/avisos/adviento-gaudete-2026.jpeg',
+                hasta: '2026-12-19'
+            },
+            {
+                // IV domingo, ciclo B: Lc 1,26-38 (la Anunciación). Aparece el domingo 20
+                // gracias a 'desde' y se descuelga despues de Nochebuena.
+                title: 'María y el sí de la Anunciación',
+                date: 'IV Domingo de Adviento - domingo 20 de diciembre',
+                content: '«Yo soy la servidora del Señor, que se cumpla en mí lo que has dicho» (Lc 1,38). Encendemos las cuatro velas y nos preparamos para recibir a Jesús.',
+                fullContent: '<p><em>«Yo soy la servidora del Señor, que se cumpla en mí lo que has dicho»</em> (Lc 1,38).</p><p>En el <strong>IV Domingo de Adviento</strong> encendemos la <strong>cuarta vela</strong> de la corona. Evangelio del domingo: <strong>Lucas 1,26-38</strong>, la Anunciación.</p><p>María no lo entiende todo, pero confía y dice que sí. Por ese sí, Dios se hace uno de nosotros. Hoy sigue buscando un lugar donde nacer: nuestro corazón y nuestra casa. A pocos días de Navidad, preparemos ese lugar.</p><p><strong>En familia esta semana</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>Oración:</strong> enciendan las cuatro velas y recen juntos un Ave María, pidiendo decir que sí a Dios como María.</li><li><strong>Conversión:</strong> acérquense a la confesión antes de Nochebuena, para recibir a Jesús con el corazón en paz.</li></ul><p><strong>Nochebuena:</strong> jueves 24 a las 19 hs, misa en Virgen de la Esperanza.</p>',
+                image: '/avisos/adviento-iv-domingo-2026.jpeg',
+                desde: '2026-12-20',
+                hasta: '2026-12-24'
+            },
+            {
                 // Folleto «Tiempo de Navidad 2026». El renglon del lunes 7/12
                 // (Inmaculada) ya paso y no se transcribe; sigue en el folleto.
                 title: 'Tiempo de Navidad 2026: horarios',
@@ -1530,7 +1552,9 @@
             // y desaparece el 10. Fecha LOCAL, no UTC: toISOString() daria la fecha
             // de Greenwich y en Argentina lo descolgaria a las 21 del mismo dia.
             const hoyAvisos = new Date().toLocaleDateString('en-CA');
-            avisos = avisos.filter(a => !a.hasta || a.hasta >= hoyAvisos);
+            // 'desde' (opcional, INCLUSIVO) deja cargado un aviso que todavia no tiene
+            // que verse, igual que en el banner.
+            avisos = avisos.filter(a => (!a.hasta || a.hasta >= hoyAvisos) && (!a.desde || a.desde <= hoyAvisos));
 
             avisosGrid.innerHTML = '';
 
