@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Cuánto sabés del Adviento? Quiz de 10 preguntas | Peregrinos de la Esperanza</title>
+    <meta name="description" content="Diez preguntas cortas sobre el Adviento: la corona, el domingo Gaudete, Juan el Bautista y el sí de María. Cada respuesta trae su explicación con la cita de la Biblia o del Catecismo.">
+    <link rel="canonical" href="https://www.peregrinosdelaesperanza.org/adviento/">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#4B2A5E">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Peregrinos de la Esperanza">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:url" content="https://www.peregrinosdelaesperanza.org/adviento/">
+    <meta property="og:title" content="¿Cuánto sabés del Adviento?">
+    <meta property="og:description" content="10 preguntas cortas, con la explicación y la cita bíblica de cada respuesta. Se juega desde el celular.">
+    <meta property="og:image" content="https://www.peregrinosdelaesperanza.org/og/og-adviento-2026.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Corona de Adviento con velas encendidas.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="¿Cuánto sabés del Adviento?">
+    <meta name="twitter:description" content="10 preguntas cortas, con la explicación y la cita bíblica de cada respuesta.">
+    <meta name="twitter:image" content="https://www.peregrinosdelaesperanza.org/og/og-adviento-2026.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.peregrinosdelaesperanza.org/" },
+        { "@type": "ListItem", "position": 2, "name": "Quiz de Adviento", "item": "https://www.peregrinosdelaesperanza.org/adviento/" }
+      ]
+    }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #F8F5F0; color: #2C3E50; font-family: 'Open Sans', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Merriweather', serif; }
+        .bg-azul-profundo { background-color: #2C3E50; }
+        .text-azul-profundo { color: #2C3E50; }
+        .bg-dorado-ocre { background-color: #B08D57; }
+        .text-dorado-ocre { color: #B08D57; }
+        .border-dorado-ocre { border-color: #B08D57; }
+        .bg-crema-suave { background-color: #F8F5F0; }
+        .nav-link { position: relative; transition: color 0.3s; }
+        .nav-link.active, .nav-link:hover { color: #B08D57; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 50%; transform: translateX(-50%); background-color: #B08D57; transition: width 0.3s ease-in-out; }
+        .nav-link.active::after { width: 100%; }
+        .morado { color: #4B2A5E; }
+        .bg-morado { background-color: #4B2A5E; }
+        .opcion { display: block; width: 100%; text-align: left; border: 2px solid #E5DDEB; background: #fff; border-radius: .75rem; padding: .9rem 1rem; font-weight: 600; transition: border-color .2s, background-color .2s; }
+        .opcion:hover:not(:disabled) { border-color: #B08D57; }
+        .opcion:disabled { cursor: default; }
+        .opcion.bien { border-color: #2F6B3A; background: #EAF5EC; }
+        .opcion.mal { border-color: #A23B3B; background: #FBECEC; }
+        .opcion.apagada { opacity: .55; }
+        main button:focus-visible, main a:focus-visible { outline: 3px solid #B08D57; outline-offset: 2px; }
+        .punto { width: .7rem; height: .7rem; border-radius: 50%; background: #E5DDEB; }
+        .punto.bien { background: #2F6B3A; } .punto.mal { background: #A23B3B; } .punto.ahora { background: #B08D57; }
+    </style>
+</head>
+<body class="antialiased">
+<header id="header" class="bg-azul-profundo text-white shadow-lg sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 md:px-6 py-3 md:py-4 flex justify-between items-center">
+            <a href="/" class="flex items-center gap-2.5 md:gap-3 font-bold font-serif tracking-wider leading-tight">
+                <img src="/icon.png" alt="" aria-hidden="true" width="48" height="48"
+                     class="w-10 h-10 md:w-12 md:h-12 rounded-full shrink-0">
+                <span class="text-base md:hidden">Peregrinos de la Esperanza</span>
+                <span class="hidden md:flex md:flex-col leading-tight">
+                    <span class="text-xl lg:text-2xl">Peregrinos de la Esperanza</span>
+                    <span class="text-xs font-normal tracking-normal text-white/70" style="font-family: 'Open Sans', sans-serif;">Misión de las comunidades de Hurlingham</span>
+                </span>
+            </a>
+            <nav class="hidden xl:flex space-x-4 2xl:space-x-6 items-center whitespace-nowrap text-sm 2xl:text-base">
+                <a href="/#inicio" class="nav-link">Inicio</a>
+                <a href="/#avisos" class="nav-link">Avisos</a>
+                <a href="/#vaticano" class="nav-link">Vaticano</a>
+                <a href="/pastoral-de-calle/" class="nav-link">Pastoral de Calle</a>
+                <a href="/#lectio" class="nav-link">Lectio del Día</a>
+                <a href="/virgen-maria/" class="nav-link">María</a>
+                <a href="/santo-rosario/" class="nav-link">Rosario</a>
+                <a href="/caritas/" class="nav-link">Cáritas</a>
+                <a href="/#donaciones" class="nav-link bg-dorado-ocre text-white px-4 py-2 rounded-full hover:bg-opacity-90 transition-colors">Donaciones</a>
+            </nav>
+            <button id="mobile-menu-button" class="xl:hidden p-2" aria-label="Abrir menú">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-4 6h4" />
+                </svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden xl:hidden bg-azul-profundo max-h-[75vh] overflow-y-auto">
+            <a href="/#inicio" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Inicio</a>
+            <a href="/#avisos" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Avisos</a>
+            <a href="/#vaticano" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Vaticano</a>
+            <a href="/pastoral-de-calle/" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Pastoral de Calle</a>
+            <a href="/#lectio" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Lectio del Día</a>
+            <a href="/caritas/" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Cáritas</a>
+            <a href="/virgen-maria/" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">La Virgen María</a>
+            <a href="/santo-rosario/" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Santo Rosario</a>
+            <a href="/carlo-acutis/" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">San Carlo Acutis</a>
+            <a href="/san-francisco-de-asis/" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">San Francisco de Asís</a>
+            <a href="/cadena-de-favores/" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Cadena de favores</a>
+            <a href="/#donaciones" class="block py-3 px-6 text-center hover:bg-gray-700 transition-colors">Donaciones</a>
+        </div>
+    </header>
+    <nav aria-label="Migas de pan" class="container mx-auto px-4 md:px-6 pt-4 text-sm text-gray-500">
+        <a href="/" class="hover:text-dorado-ocre">Inicio</a>
+        <span class="mx-1">›</span>
+        <span class="text-azul-profundo font-semibold">Quiz de Adviento</span>
+    </nav>
+    <main class="pb-16 md:pb-0">
+        <section class="pb-10 md:pb-20 bg-white">
+            <div class="relative w-full overflow-hidden shadow-xl mb-8 md:mb-12" style="height: 220px; background-image: radial-gradient(circle at 82% 30%, rgba(240,215,154,0.45) 0%, rgba(240,215,154,0) 42%), linear-gradient(135deg, #2E1A3D 0%, #4B2A5E 55%, #2F5A3A 100%);">
+                <!-- Corona de Adviento dibujada (sin fotos): ramos verdes, tres velas moradas y una rosa. -->
+                <svg class="absolute right-3 md:right-16 bottom-3 w-32 md:w-48 opacity-90" viewBox="0 0 200 120" aria-hidden="true">
+                    <ellipse cx="100" cy="98" rx="86" ry="16" fill="#2F6B3A"/>
+                    <ellipse cx="100" cy="94" rx="70" ry="10" fill="#3F8A4C"/>
+                    <rect x="34" y="44" width="16" height="50" rx="3" fill="#7B4A9E"/>
+                    <rect x="72" y="36" width="16" height="58" rx="3" fill="#7B4A9E"/>
+                    <rect x="112" y="36" width="16" height="58" rx="3" fill="#E59BB8"/>
+                    <rect x="150" y="44" width="16" height="50" rx="3" fill="#7B4A9E"/>
+                    <path d="M42 26 q6 10 0 16 q-6 -6 0 -16z M80 18 q6 10 0 16 q-6 -6 0 -16z M120 18 q6 10 0 16 q-6 -6 0 -16z" fill="#F0D79A"/>
+                </svg>
+                <div class="absolute inset-0 flex flex-col justify-center px-5 md:px-20">
+                    <span class="inline-block w-max bg-dorado-ocre text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-2 md:mb-4">Tiempo de Adviento</span>
+                    <h1 class="text-2xl md:text-5xl font-bold text-white mb-1 md:mb-3 drop-shadow-lg leading-tight max-w-[70%]">¿Cuánto sabés del Adviento?</h1>
+                    <p class="text-sm md:text-2xl text-white/90 drop-shadow font-medium max-w-[65%]">10 preguntas cortas para prepararnos a la Navidad</p>
+                </div>
+            </div>
+            <div class="container mx-auto px-4 md:px-6">
+                <div id="quiz" class="max-w-2xl mx-auto bg-crema-suave rounded-xl shadow-md p-5 md:p-10 scroll-mt-28" aria-live="polite">
+                    <!-- INICIO -->
+                    <div id="q-inicio" class="text-center">
+                        <p class="text-gray-700 mb-2">Respondé tocando una opción. Después de cada respuesta vas a ver una explicación breve con su cita de la Biblia o del Catecismo, así aprendemos aunque nos equivoquemos.</p>
+                        <p class="text-gray-500 text-sm mb-6">No hace falta registrarse y no se guarda nada.</p>
+                        <button type="button" id="q-empezar" class="bg-morado text-white px-8 py-3 rounded-full font-bold text-lg hover:bg-opacity-90 transition-colors w-full sm:w-auto">Empezar</button>
+                    </div>
+                    <!-- PREGUNTA -->
+                    <div id="q-juego" class="hidden">
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <p id="q-num" class="text-sm font-semibold uppercase tracking-widest text-gray-600"></p>
+                            <div id="q-puntos" class="flex gap-1.5" aria-hidden="true"></div>
+                        </div>
+                        <h2 id="q-pregunta" tabindex="-1" class="text-xl md:text-2xl font-bold morado mb-5 outline-none"></h2>
+                        <div id="q-opciones" class="space-y-3"></div>
+                        <div id="q-explica" class="hidden mt-5 rounded-xl bg-white border-l-4 border-dorado-ocre p-4">
+                            <p id="q-veredicto" class="font-bold mb-1"></p>
+                            <p id="q-texto" class="text-gray-700"></p>
+                            <p id="q-fuente" class="text-sm text-gray-500 mt-2"></p>
+                        </div>
+                        <button type="button" id="q-sig" class="hidden mt-5 w-full bg-morado text-white px-6 py-3 rounded-full font-bold text-lg hover:bg-opacity-90 transition-colors">Siguiente</button>
+                    </div>
+                    <!-- RESULTADO -->
+                    <div id="q-fin" class="hidden text-center">
+                        <p class="text-sm font-semibold uppercase tracking-widest text-gray-600 mb-2">Tu resultado</p>
+                        <p class="text-5xl md:text-6xl font-bold morado mb-3" style="font-family:'Merriweather',serif"><span id="q-total"></span><span class="text-2xl md:text-3xl text-gray-500"> / 10</span></p>
+                        <p id="q-mensaje" class="text-lg text-gray-700 mb-6"></p>
+                        <a id="q-compartir" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 text-white px-6 py-3 rounded-full font-bold w-full sm:w-auto" style="background-color:#1F8F4E">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="white" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592"/></svg>
+                            Compartir por WhatsApp
+                        </a>
+                        <button type="button" id="q-otra" class="block mx-auto mt-4 text-azul-profundo font-semibold underline underline-offset-4">Jugar de nuevo</button>
+                    </div>
+                </div>
+
+                <div class="max-w-2xl mx-auto mt-10 text-sm text-gray-600 space-y-2">
+                    <h2 class="text-lg font-bold text-azul-profundo">De dónde salen las respuestas</h2>
+                    <p>Las citas bíblicas son de la Biblia <em>El Libro del Pueblo de Dios</em>, la que se lee en la misa en la Argentina. Las explicaciones siguen el <a class="underline" href="https://www.vatican.va/archive/catechism_sp/p122a3p3_sp.html" target="_blank" rel="noopener noreferrer">Catecismo de la Iglesia Católica</a>, las Normas universales sobre el año litúrgico, la <a class="underline" href="https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_sp.html" target="_blank" rel="noopener noreferrer">Instrucción General del Misal Romano</a> y el <a class="underline" href="https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_sp.html" target="_blank" rel="noopener noreferrer">Directorio sobre la piedad popular y la liturgia</a>, todos publicados por la Santa Sede.</p>
+                    <p>Este año (ciclo B) el domingo Gaudete es el 13 de diciembre y el cuarto domingo, el 20.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+<footer class="bg-azul-profundo text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div>
+                    <h3 class="text-xl font-bold font-serif mb-1">Peregrinos de la Esperanza</h3>
+                    <p class="text-gray-400 text-xs uppercase tracking-widest font-semibold mb-3">Misión de las comunidades de Hurlingham</p>
+                    <ul class="text-gray-300 text-sm space-y-1 mb-4">
+                        <li>Parroquia Virgen de la Esperanza</li>
+                        <li>Capilla Santa Clara</li>
+                        <li>Parroquia San Pablo Apóstol</li>
+                        <li>Medalla Milagrosa</li>
+                        <li>Parroquia Sagrado Corazón de Jesús</li>
+                    </ul>
+                    <p class="text-gray-300">Arribeños 2466, Hurlingham, Provincia de Buenos Aires, Argentina</p>
+                    <p class="text-gray-300 mt-2"><span class="text-white font-semibold">Secretaría parroquial:</span> lunes de 10 a 12 hs, miércoles y viernes de 17 a 19 hs (desde el 9 de noviembre).
+                        Tel. <a href="tel:+5491121943106" class="hover:text-white underline-offset-2 hover:underline">11-2194-3106</a> (solo llamadas en horario de secretaría).</p>
+                    <p class="text-gray-300 mt-2"><a href="mailto:vesperanzahurlingham@gmail.com" class="hover:text-white underline-offset-2 hover:underline">vesperanzahurlingham@gmail.com</a></p>
+                    <p class="mt-4">
+                        <a href="https://catedraldemoron.org.ar/" target="_blank" rel="noopener noreferrer"
+                           class="text-gray-400 hover:text-dorado-ocre transition text-sm">
+                            Diócesis de Morón · Catedral de Morón ↗
+                        </a>
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold font-serif mb-4">Enlaces Rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="/#inicio" class="text-gray-300 hover:text-dorado-ocre transition">Inicio</a></li>
+                        <li><a href="/#avisos" class="text-gray-300 hover:text-dorado-ocre transition">Avisos</a></li>
+                        <li><a href="/#vaticano" class="text-gray-300 hover:text-dorado-ocre transition">Vaticano</a></li>
+                        <li><a href="/pastoral-de-calle/" class="text-gray-300 hover:text-dorado-ocre transition">Pastoral de Calle</a></li>
+                        <li><a href="/#lectio" class="text-gray-300 hover:text-dorado-ocre transition">Lectio del Día</a></li>
+                        <li><a href="/caritas/" class="text-gray-300 hover:text-dorado-ocre transition">Cáritas</a></li>
+                        <li><a href="/virgen-maria/" class="text-gray-300 hover:text-dorado-ocre transition">La Virgen María</a></li>
+                        <li><a href="/santo-rosario/" class="text-gray-300 hover:text-dorado-ocre transition">Santo Rosario</a></li>
+                        <li><a href="/carlo-acutis/" class="text-gray-300 hover:text-dorado-ocre transition">San Carlo Acutis</a></li>
+                        <li><a href="/san-francisco-de-asis/" class="text-gray-300 hover:text-dorado-ocre transition">San Francisco de Asís</a></li>
+                        <li><a href="/cadena-de-favores/" class="text-gray-300 hover:text-dorado-ocre transition">Cadena de favores</a></li>
+                        <li><a href="/adviento/" class="text-gray-300 hover:text-dorado-ocre transition">Quiz de Adviento</a></li>
+                        <li><a href="/#donaciones" class="text-gray-300 hover:text-dorado-ocre transition">Donaciones</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold font-serif mb-4">Seguinos</h3>
+                    <a href="https://www.instagram.com/peregrinosdelaesperanza2026" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-dorado-ocre text-white px-4 py-2 rounded-full font-bold text-sm hover:bg-opacity-90 transition-colors mb-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>
+                        @peregrinosdelaesperanza2026
+                    </a>
+                    <p class="text-gray-400 text-xs uppercase tracking-widest font-semibold mb-3">Comunidad Virgen de la Esperanza</p>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="https://www.facebook.com/virgendelaesperanza" class="text-gray-300 hover:text-dorado-ocre transition flex items-center gap-1" target="_blank" rel="noopener noreferrer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="blue" class="bi bi-facebook" viewBox="0 0 16 16">
+  <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+</svg><b>Facebook</b>
+                        </a>
+                        <a href="https://www.instagram.com/pquiavirgendelaesperanzaok/" class="text-gray-300 hover:text-dorado-ocre transition flex items-center gap-1" target="_blank" rel="noopener noreferrer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16">
+  <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+</svg> <b>Instagram</b>
+                        </a>
+                        <a href="https://www.youtube.com/@pquia.virgendelaesperanza2180" class="text-gray-300 hover:text-dorado-ocre transition flex items-center gap-1" target="_blank" rel="noopener noreferrer">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="red" class="bi bi-youtube" viewBox="0 0 16 16">
+  <path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/>
+</svg> <b>YouTube</b>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!-- Sugerencias de los visitantes: abren un WhatsApp con el mensaje ya escrito.
+                 No se publica nada en el sitio; llegan al numero de la parroquia. -->
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center">
+                <p class="text-gray-300 text-sm mb-3">¿Se te ocurre algo para mejorar el sitio?</p>
+                <a href="https://wa.me/5491121909764?text=Hola%2C%20tengo%20una%20sugerencia%20para%20el%20sitio%20de%20la%20parroquia%3A%20" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 border-2 border-dorado-ocre text-white px-5 py-2 rounded-full font-bold text-sm hover:bg-dorado-ocre transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.678 11.894a1 1 0 0 1 .287.801 11 11 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8 8 0 0 0 8 14c3.996 0 7-2.807 7-6s-3.004-6-7-6-7 2.808-7 6c0 1.468.617 2.83 1.678 3.894m-.493 3.905a22 22 0 0 1-.713.129c-.2.032-.352-.176-.273-.362a10 10 0 0 0 .244-.637l.003-.01c.248-.72.45-1.548.524-2.319C.743 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7-3.582 7-8 7a9 9 0 0 1-2.347-.306c-.52.263-1.639.742-3.468 1.105"/></svg>
+                    Tu sugerencia
+                </a>
+            </div>
+            <div class="mt-6 text-center text-gray-400 text-sm">
+                <p>&copy; <span id="footer-year"></span> Peregrinos de la Esperanza — Comunidad Virgen de la Esperanza y Santa Clara de Asís.</p>
+            </div>
+        </div>
+    </footer>
+    <a href="https://wa.me/5491121909764?text=Hola%2C%20quiero%20consultar%20para%20sumarme%20como%20voluntario%20o%20hacer%20una%20donaci%C3%B3n" target="_blank" rel="noopener noreferrer"
+       aria-label="WhatsApp: consultas para sumarse como voluntario o donar"
+       title="WhatsApp: solo consultas para sumarse como voluntario o donar"
+       class="fixed bottom-24 right-4 md:bottom-8 md:right-6 z-50 w-14 h-14 flex items-center justify-center rounded-full shadow-xl transition-transform hover:scale-110 active:scale-95"
+       style="background-color: #25D366;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="white" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+        </svg>
+    </a>
+    <a href="/#donaciones"
+       aria-label="Hacer una donación"
+       class="hidden md:flex fixed bottom-8 right-24 z-50 items-center gap-2 bg-dorado-ocre text-white px-5 py-3 rounded-full shadow-xl font-bold text-sm hover:bg-opacity-90 transition-all hover:scale-105 active:scale-95">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/>
+        </svg>
+        Donar ahora
+    </a>
+        <nav class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-lg" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
+        <div class="grid grid-cols-5 h-16">
+            <a href="/#inicio" class="flex flex-col items-center justify-center gap-0.5 active:bg-gray-100 transition-colors">
+                <span class="text-gray-400 text-xl">🏠</span>
+                <span class="text-gray-400 text-xs font-semibold">Inicio</span>
+            </a>
+            <a href="/#avisos" class="flex flex-col items-center justify-center gap-0.5 active:bg-gray-100 transition-colors">
+                <span class="text-gray-400 text-xl">🔔</span>
+                <span class="text-gray-400 text-xs font-semibold">Avisos</span>
+            </a>
+            <a href="/pastoral-de-calle/" class="flex flex-col items-center justify-center gap-0.5 active:bg-gray-100 transition-colors">
+                <span class="text-gray-400 text-xl">🗺️</span>
+                <span class="text-gray-400 text-xs font-semibold">Pastoral</span>
+            </a>
+            <a href="/#caritas" class="flex flex-col items-center justify-center gap-0.5 active:bg-gray-100 transition-colors">
+                <span class="text-gray-400 text-xl">🤝</span>
+                <span class="text-gray-400 text-xs font-semibold">Cáritas</span>
+            </a>
+            <a href="/#donaciones" class="flex flex-col items-center justify-center gap-0.5 active:bg-gray-100 transition-colors">
+                <span class="text-gray-400 text-xl">💖</span>
+                <span class="text-gray-400 text-xs font-semibold">Donar</span>
+            </a>
+        </div>
+    </nav>
+    <script>
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        if (btn && menu) btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+        const anio = document.getElementById('footer-year');
+        if (anio) anio.textContent = new Date().getFullYear();
+    </script>
+    <script>
+    // QUIZ DE ADVIENTO. Todo pasa en el celular: no se envia ni se guarda nada.
+    // Para cambiar una pregunta: p = pregunta, o = opciones, c = indice de la
+    // correcta (0 a 3), e = explicacion, f = fuente.
+    (function () {
+        const PREGUNTAS = [
+            { p: '¿Qué significa la palabra «Adviento»?',
+              o: ['Penitencia', 'Venida, llegada', 'Silencio', 'Luz'], c: 1,
+              e: 'Viene del latín adventus, «venida». Es el tiempo en que la Iglesia se prepara para la venida del Señor.',
+              f: 'Normas universales sobre el año litúrgico, n. 39' },
+            { p: '¿Qué venidas de Jesús nos prepara a esperar el Adviento?',
+              o: ['Solo su nacimiento en Belén', 'Su bautismo y su Pascua', 'Su nacimiento en Belén y su venida gloriosa al final de los tiempos', 'La venida del Espíritu Santo en Pentecostés'], c: 2,
+              e: 'El Adviento tiene una doble índole: recuerda la primera venida del Hijo de Dios, que celebramos en Navidad, y nos hace esperar su segunda venida al fin de los tiempos.',
+              f: 'Normas universales sobre el año litúrgico, n. 39; Catecismo, n. 524' },
+            { p: '¿Cuántos domingos tiene el Adviento?',
+              o: ['Tres', 'Cuatro', 'Cinco', 'Seis'], c: 1,
+              e: 'Son cuatro domingos: I, II, III y IV de Adviento. Este año fueron y serán el 29 de noviembre y el 6, el 13 y el 20 de diciembre.',
+              f: 'Normas universales sobre el año litúrgico, nn. 40 y 41' },
+            { p: '¿De qué color se viste el sacerdote en los domingos de Adviento?',
+              o: ['Verde', 'Blanco', 'Rojo', 'Morado'], c: 3,
+              e: 'El morado se usa en Adviento y en Cuaresma, los tiempos de preparación. Habla de espera y de conversión.',
+              f: 'Instrucción General del Misal Romano, n. 346' },
+            { p: 'En la corona de Adviento se enciende una vela más cada domingo. ¿Qué expresa esa luz que va creciendo?',
+              o: ['Los cuatro evangelistas', 'Las cuatro estaciones del año', 'La espera de la salvación que se va iluminando hasta que llega Cristo, Sol de justicia', 'Las cuatro virtudes cardinales'], c: 2,
+              e: 'Las velas que se encienden domingo tras domingo recuerdan las etapas de la historia de la salvación antes de Cristo y la luz de los profetas que iluminaba la espera hasta la Navidad. Los ramos verdes hablan de esperanza y de vida. Hay costumbres que le dan un nombre a cada vela, pero la Iglesia no fija uno.',
+              f: 'Directorio sobre la piedad popular y la liturgia, n. 98' },
+            { p: '¿Por qué en el tercer domingo puede usarse el color rosa?',
+              o: ['Porque es un domingo dedicado a la Virgen', 'Porque es el domingo Gaudete, de la alegría, ya que el Señor está cerca', 'Porque empieza la Navidad', 'Porque recuerda a los mártires'], c: 1,
+              e: 'El rosa puede usarse, donde es costumbre, en el domingo Gaudete (III de Adviento) y en el Laetare (IV de Cuaresma). En la mitad de la espera, la alegría se asoma. Este año es el 13 de diciembre.',
+              f: 'Instrucción General del Misal Romano, n. 346' },
+            { p: '¿Qué quiere decir «Gaudete», el nombre del tercer domingo?',
+              o: ['Alégrense', 'Velen', 'Arrepiéntanse', 'Esperen'], c: 0,
+              e: 'Es la primera palabra en latín de la antífona de entrada de ese domingo, tomada de san Pablo: «Alégrense siempre en el Señor. Vuelvo a insistir, alégrense. […] El Señor está cerca».',
+              f: 'Filipenses 4, 4-5' },
+            { p: 'En el Evangelio del domingo Gaudete de este año, ¿quién dice «Yo soy una voz que grita en el desierto: Allanen el camino del Señor»?',
+              o: ['El profeta Isaías', 'Juan el Bautista', 'El apóstol Pedro', 'El profeta Elías'], c: 1,
+              e: 'Juan el Bautista es el precursor inmediato del Señor, enviado a prepararle el camino. Responde así a los que le preguntan quién es, citando al profeta Isaías, y señala a Jesús como «el Cordero de Dios, que quita el pecado del mundo».',
+              f: 'Juan 1, 23 y 1, 29; Catecismo, n. 523' },
+            { p: 'En la Anunciación, que se lee el cuarto domingo, ¿qué le responde María al ángel Gabriel?',
+              o: ['«¿Por qué a mí, Señor?»', '«Dame una señal y creeré»', '«Yo soy la servidora del Señor, que se cumpla en mí lo que has dicho»', '«Esperaré a que José lo sepa»'], c: 2,
+              e: 'Con su «sí», María recibe al Hijo de Dios. Ella es el modelo de la espera del Adviento: escucha, confía y se pone en camino.',
+              f: 'Lucas 1, 38' },
+            { p: 'Al Niño que esperamos el profeta lo llama «Emanuel». ¿Qué significa ese nombre?',
+              o: ['Dios salva', 'Dios con nosotros', 'Hijo de David', 'Príncipe de la paz'], c: 1,
+              e: 'San Mateo lo explica: «La Virgen concebirá y dará a luz un hijo a quien pondrán el nombre de Emanuel, que traducido significa: “Dios con nosotros”». Eso es lo que celebramos en Navidad.',
+              f: 'Mateo 1, 23 (que cita a Isaías 7, 14)' }
+        ];
+        const URL_QUIZ = 'https://www.peregrinosdelaesperanza.org/adviento/';
+        const $ = id => document.getElementById(id);
+        let i = 0, aciertos = 0, marcas = [];
+
+        function puntos() {
+            $('q-puntos').innerHTML = PREGUNTAS.map((_, k) =>
+                '<span class="punto' + (marcas[k] === true ? ' bien' : marcas[k] === false ? ' mal' : k === i ? ' ahora' : '') + '"></span>').join('');
+        }
+        function mostrar() {
+            const q = PREGUNTAS[i];
+            $('q-num').textContent = 'Pregunta ' + (i + 1) + ' de ' + PREGUNTAS.length;
+            $('q-pregunta').textContent = q.p;
+            $('q-opciones').innerHTML = '';
+            q.o.forEach((t, k) => {
+                const b = document.createElement('button');
+                b.type = 'button'; b.className = 'opcion'; b.textContent = t;
+                b.addEventListener('click', () => responder(k));
+                $('q-opciones').appendChild(b);
+            });
+            $('q-explica').classList.add('hidden');
+            $('q-sig').classList.add('hidden');
+            puntos();
+            $('q-pregunta').focus({ preventScroll: true });
+        }
+        function responder(k) {
+            const q = PREGUNTAS[i], bien = k === q.c;
+            if (bien) aciertos++;
+            marcas[i] = bien;
+            [...$('q-opciones').children].forEach((b, n) => {
+                b.disabled = true;
+                if (n === q.c) b.classList.add('bien');
+                else if (n === k) b.classList.add('mal');
+                else b.classList.add('apagada');
+            });
+            $('q-veredicto').textContent = bien ? '¡Correcto!' : 'No era esa. La respuesta es: ' + q.o[q.c];
+            $('q-veredicto').style.color = bien ? '#2F6B3A' : '#A23B3B';
+            $('q-texto').textContent = q.e;
+            $('q-fuente').textContent = 'Fuente: ' + q.f;
+            $('q-explica').classList.remove('hidden');
+            $('q-sig').textContent = i === PREGUNTAS.length - 1 ? 'Ver mi resultado' : 'Siguiente';
+            $('q-sig').classList.remove('hidden');
+            puntos();
+            $('q-sig').focus({ preventScroll: true });
+            $('q-explica').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        function fin() {
+            $('q-juego').classList.add('hidden');
+            $('q-fin').classList.remove('hidden');
+            $('q-total').textContent = aciertos;
+            $('q-mensaje').textContent =
+                aciertos === 10 ? '¡Excelente! Conocés muy bien el Adviento. Compartilo para que otros también se preparen.' :
+                aciertos >= 7 ? '¡Muy bien! Estás listo para vivir este Adviento a fondo.' :
+                aciertos >= 4 ? 'Buen camino. Ahora ya sabés un poco más para vivir la espera.' :
+                'El Adviento es justamente para prepararnos. ¡Gracias por animarte!';
+            const texto = 'Saqué ' + aciertos + '/10 en «¿Cuánto sabés del Adviento?» de Peregrinos de la Esperanza. ¿Te animás? ' + URL_QUIZ;
+            $('q-compartir').href = 'https://wa.me/?text=' + encodeURIComponent(texto);
+            $('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        function empezar() {
+            i = 0; aciertos = 0; marcas = [];
+            $('q-inicio').classList.add('hidden');
+            $('q-fin').classList.add('hidden');
+            $('q-juego').classList.remove('hidden');
+            mostrar();
+        }
+        $('q-empezar').addEventListener('click', empezar);
+        $('q-otra').addEventListener('click', empezar);
+        $('q-sig').addEventListener('click', () => {
+            if (i < PREGUNTAS.length - 1) { i++; mostrar(); $('quiz').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            else fin();
+        });
+    })();
+    </script>
+    <!-- Vercel Web Analytics: estadisticas de visitas sin cookies. Se activa en el panel de Vercel (pestana Analytics). -->
+    <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
