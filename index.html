@@ -611,7 +611,114 @@
         //   - zona inferior izquierda despejada: ahi va el titulo y el boton
         //   - sin rostros identificables de personas acompanadas en la calle
         // ---------------------------------------------------------------------
+        // ---------------------------------------------------------------------
+        // BANNER DE TEMPORADA: Adviento y Navidad 2026
+        //
+        // Un solo lugar del banner que cambia solo con la fecha:
+        //   - hasta el 23/12: Adviento (corona con las velas que van encendiendose
+        //     cada domingo: 29/11, 6/12, 13/12 Gaudete con la vela rosa, y 20/12).
+        //   - del 24/12 al 6/01: Navidad (estrella y pesebre).
+        // El texto de abajo tambien avanza: siempre anuncia la proxima celebracion.
+        // Horarios: folleto «Tiempo de Navidad 2026» de la parroquia.
+        // Citas biblicas: Leccionario (Is 40,3; Flp 4,4; Lc 2,11).
+        // ---------------------------------------------------------------------
+        const hoyTemporada = new Date().toLocaleDateString('en-CA');
+
+        function coronaDeAdviento(encendidas) {
+            // Cuatro velas en el orden en que se encienden: dos moradas, la rosa
+            // (Gaudete) y la ultima morada. La de adelante va mas abajo y mas grande.
+            const velas = [
+                { x: 825, y: 233, h: 96, color: '#6b3fa0' },
+                { x: 1017, y: 206, h: 96, color: '#6b3fa0' },
+                { x: 1107, y: 265, h: 96, color: '#d48bb5' },
+                { x: 915, y: 292, h: 96, color: '#6b3fa0' }
+            ];
+            // Se dibujan de atras hacia adelante para que se superpongan bien.
+            const ordenDibujo = [1, 0, 2, 3];
+            const dibujo = ordenDibujo.map(i => {
+                const v = velas[i];
+                const llama = i < encendidas
+                    ? `<ellipse cx="${v.x}" cy="${v.y - 16}" rx="26" ry="30" fill="#F0D79A" opacity="0.22"/><path d="M${v.x} ${v.y - 34} C ${v.x + 9} ${v.y - 20} ${v.x + 8} ${v.y - 6} ${v.x} ${v.y - 2} C ${v.x - 8} ${v.y - 6} ${v.x - 9} ${v.y - 20} ${v.x} ${v.y - 34} Z" fill="#F0D79A"/>`
+                    : '';
+                return `${llama}<rect x="${v.x - 13}" y="${v.y}" width="26" height="${v.h}" rx="3" fill="${v.color}" stroke="#F8F5F0" stroke-opacity="0.35" stroke-width="1.5"/><path d="M${v.x} ${v.y} L ${v.x} ${v.y - 6}" stroke="#F8F5F0" stroke-width="2" opacity="0.7"/>`;
+            }).join('');
+            // Corona de ramas verdes con bayas, en perspectiva (elipse).
+            const hojas = [];
+            for (let k = 0; k < 28; k++) {
+                const a = (k / 28) * Math.PI * 2;
+                const cx = 966 + Math.cos(a) * 150, cy = 345 + Math.sin(a) * 46;
+                const giro = (a * 180 / Math.PI + 90).toFixed(0);
+                hojas.push(`<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="24" ry="9" transform="rotate(${giro} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="${k % 2 ? '#2f6b3a' : '#3f8a4b'}"/>`);
+            }
+            const bayas = [20, 95, 160, 215, 290, 335].map(g => {
+                const a = g * Math.PI / 180;
+                return `<circle cx="${(966 + Math.cos(a) * 158).toFixed(1)}" cy="${(345 + Math.sin(a) * 50).toFixed(1)}" r="6" fill="#c0392b"/>`;
+            }).join('');
+            const corona = `<ellipse cx="966" cy="345" rx="150" ry="46" fill="none" stroke="#1f4a28" stroke-width="30"/>${hojas.join('')}${bayas}`;
+            const resplandor = `<g fill="none" stroke="#F0D79A" stroke-width="2"><circle cx="966" cy="270" r="210" opacity="0.12"/><circle cx="966" cy="270" r="280" opacity="0.07"/></g>`;
+            const contenido = `${resplandor}${corona}${dibujo}`;
+            return `<svg class="absolute inset-0 w-full h-full hidden md:block" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">${contenido}</svg><svg class="absolute inset-0 w-full h-full md:hidden" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><g transform="translate(660 -95) scale(0.45)">${contenido}</g></svg>`;
+        }
+
+        function pesebreDeNavidad() {
+            // Estrella de Belen con su estela sobre un establo con el pesebre.
+            const contenido = `<g fill="none" stroke="#F0D79A" stroke-width="2"><circle cx="966" cy="150" r="120" opacity="0.14"/><circle cx="966" cy="150" r="190" opacity="0.08"/></g><path d="M966 150 L 900 330" stroke="#F0D79A" stroke-width="3" opacity="0.25"/><path d="M966 150 L 1032 330" stroke="#F0D79A" stroke-width="3" opacity="0.25"/><path d="M966 92 L 976 140 L 1024 150 L 976 160 L 966 208 L 956 160 L 908 150 L 956 140 Z" fill="#F0D79A"/><path d="M966 120 L 990 150 L 966 180 L 942 150 Z" fill="#FFF6DD"/><path d="M932 116 L 966 150 L 1000 184 M 1000 116 L 966 150 L 932 184" stroke="#F0D79A" stroke-width="2" opacity="0.7"/><path d="M820 470 L 820 320 L 966 236 L 1112 320 L 1112 470" fill="#1b1230" opacity="0.55"/><path d="M800 330 L 966 228 L 1132 330" fill="none" stroke="#B08D57" stroke-width="10" stroke-linecap="round"/><path d="M834 330 L 834 470 M 1098 330 L 1098 470" stroke="#B08D57" stroke-width="8" stroke-linecap="round" opacity="0.8"/><ellipse cx="966" cy="405" rx="80" ry="46" fill="#F0D79A" opacity="0.2"/><path d="M906 412 L 1026 412 L 1010 446 L 922 446 Z" fill="#8a6f45"/><path d="M918 446 L 906 472 M 1014 446 L 1026 472" stroke="#8a6f45" stroke-width="6" stroke-linecap="round"/><path d="M904 412 C 920 398 1012 398 1028 412 Z" fill="#E7C76F"/><ellipse cx="966" cy="398" rx="34" ry="13" fill="#F8F5F0"/><circle cx="944" cy="394" r="10" fill="#F3DDB8"/><circle cx="944" cy="394" r="17" fill="none" stroke="#F0D79A" stroke-width="2" opacity="0.8"/><path d="M780 470 L 1152 470 L 1152 484 L 780 484 Z" fill="#3f8a4b" opacity="0.45"/>`;
+            return `<svg class="absolute inset-0 w-full h-full hidden md:block" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">${contenido}</svg><svg class="absolute inset-0 w-full h-full md:hidden" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><g transform="translate(720 -10) scale(0.4)">${contenido}</g></svg>`;
+        }
+
+        function textoDeAdviento(hoy) {
+            if (hoy <= '2026-12-13') {
+                return '«Alégrense siempre en el Señor» (Flp 4,4). Domingo 13, Gaudete: encendemos la vela rosa. Sábado 19: pesebres vivientes.';
+            }
+            if (hoy <= '2026-12-19') {
+                return 'Sábado 19: pesebres vivientes, a las 19 en la Capilla Santa Clara y a las 20 en Virgen de la Esperanza.';
+            }
+            return 'Nochebuena: jueves 24 a las 19, misa en Virgen de la Esperanza. Navidad: viernes 25 a las 19 en la Capilla Santa Clara.';
+        }
+
+        function textoDeNavidad(hoy) {
+            if (hoy <= '2026-12-25') {
+                return '«Hoy, en la ciudad de David, les ha nacido un Salvador, que es el Mesías, el Señor» (Lc 2,11). Nochebuena jueves 24 a las 19 en Virgen de la Esperanza; Navidad viernes 25 a las 19 en Santa Clara.';
+            }
+            if (hoy <= '2027-01-01') {
+                return '«Todos hacia Cristo, todos con Cristo, todos como Cristo». Viernes 1 de enero, Santa María, Madre de Dios: misa a las 19 en la Capilla Santa Clara.';
+            }
+            return '«Todos hacia Cristo, todos con Cristo, todos como Cristo». Martes 5 de enero, Noche de Reyes: misa de la Epifanía a las 19 en Virgen de la Esperanza.';
+        }
+
+        function velasEncendidas(hoy) {
+            if (hoy >= '2026-12-20') return 4;
+            if (hoy >= '2026-12-13') return 3;
+            if (hoy >= '2026-12-06') return 2;
+            return 1;
+        }
+
         const homeBannerTodos = [
+            {
+                // ADVIENTO: se ve hasta el 23/12 y el 24 lo reemplaza el de Navidad.
+                badge: 'Adviento · Peregrinos de la Esperanza',
+                title: 'Preparen el camino del Señor <span class="block text-white/70 text-lg md:text-2xl font-normal mt-1">Isaías 40,3</span>',
+                subtitle: textoDeAdviento(hoyTemporada),
+                ctaText: 'Ver horarios de Navidad',
+                ctaLink: '#avisos',
+                hasta: '2026-12-24',
+                background: 'radial-gradient(circle at 80% 45%, rgba(240,215,154,0.30) 0%, rgba(240,215,154,0) 42%), linear-gradient(135deg, #24123a 0%, #452866 55%, #6a4a92 100%)',
+                motif: coronaDeAdviento(velasEncendidas(hoyTemporada)),
+                objectPosition: 'center 50%'
+            },
+            {
+                // NAVIDAD: del 24/12 al 6/01 inclusive (el 7 se descuelga solo).
+                desde: '2026-12-24',
+                badge: 'Tiempo de Navidad',
+                title: '¡Feliz Navidad!',
+                subtitle: textoDeNavidad(hoyTemporada),
+                ctaText: 'Ver horarios',
+                ctaLink: '#avisos',
+                hasta: '2027-01-07',
+                background: 'radial-gradient(circle at 80% 25%, rgba(240,215,154,0.45) 0%, rgba(240,215,154,0) 40%), linear-gradient(160deg, #121c36 0%, #33204f 60%, #553878 100%)',
+                motif: pesebreDeNavidad(),
+                objectPosition: 'center 50%'
+            },
             {
                 // SLIDE CON VENCIMIENTO: la Inmaculada es el martes 8 de diciembre,
                 // asi que se descuelga solo el 9.
@@ -686,13 +793,32 @@
         // Argentina (UTC-3) el slide se descolgaria a las 21 del mismo dia del
         // evento, con la peregrinacion todavia en curso.
         const hoyISO = new Date().toLocaleDateString('en-CA');
-        const homeBannerData = homeBannerTodos.filter(s => !s.hasta || s.hasta > hoyISO);
+        // 'desde' (inclusivo) sirve para dejar cargado un slide que todavia no empezo.
+        const homeBannerData = homeBannerTodos.filter(s => (!s.hasta || s.hasta > hoyISO) && (!s.desde || s.desde <= hoyISO));
 
         // Los folletos llegan por el canal de WhatsApp de las comunidades y se cargan
         // aca a mano. El folleto va en 'image'; el texto se transcribe igual, porque
         // el texto dentro de una imagen es invisible para Google y para un lector de
         // pantalla.
         const avisosFallbackData = [
+            {
+                // Folleto «Tiempo de Navidad 2026». El renglon del lunes 7/12
+                // (Inmaculada) ya paso y no se transcribe; sigue en el folleto.
+                title: 'Tiempo de Navidad 2026: horarios',
+                date: 'Del sábado 19 de diciembre al martes 5 de enero',
+                content: 'Pesebres vivientes el sábado 19, misa de Nochebuena el jueves 24 a las 19 hs en Virgen de la Esperanza y Navidad el viernes 25 a las 19 hs en Santa Clara.',
+                fullContent: '<p><strong>Tiempo de Navidad 2026</strong> en la <strong>Parroquia Virgen de la Esperanza</strong>.</p><p><strong>Sábado 19 de diciembre · Pesebres vivientes</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>19 hs:</strong> pesebre en la Capilla Santa Clara.</li><li><strong>20 hs:</strong> pesebre en Virgen de la Esperanza.</li></ul><p><strong>Jueves 24 de diciembre · Nochebuena</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>19 hs:</strong> misa en Virgen de la Esperanza.</li></ul><p><strong>Viernes 25 de diciembre · Navidad</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>19 hs:</strong> misa en la Capilla Santa Clara.</li></ul><p><strong>Viernes 1 de enero · Solemnidad de Santa María, Madre de Dios</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>19 hs:</strong> misa en la Capilla Santa Clara.</li></ul><p><strong>Martes 5 de enero · Solemnidad de la Epifanía del Señor (Noche de Reyes)</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>19 hs:</strong> misa en Virgen de la Esperanza.</li></ul><p><strong>Direcciones</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>Parroquia Virgen de la Esperanza:</strong> Arribeños 2466.</li><li><strong>Capilla Santa Clara:</strong> Albariños 2640.</li><li><strong>Casa de María:</strong> Adrián Luna 1977.</li></ul>',
+                image: '/avisos/tiempo-de-navidad-2026-horarios.jpeg',
+                hasta: '2027-01-06'
+            },
+            {
+                title: 'Carta de Navidad de nuestros sacerdotes',
+                date: 'Tiempo de Navidad 2026',
+                content: '«Todos hacia Cristo, todos con Cristo, todos como Cristo». El saludo del Padre Juan y el Padre Martín a las comunidades.',
+                fullContent: '<p><strong>Queridos vecinos:</strong></p><p>Llegando al final de este año bendecido por la visita de <strong>nuestro papa León</strong>, nos acercamos al tiempo de <strong>Navidad</strong>. Tiempo especial donde <strong>Jesús Niño</strong> viene una vez más a nuestro encuentro y nos invita a recibirlo, a darle lugar en el corazón y en nuestra vida. Su humildad, su ternura, su luz son el regalo que necesitamos para caminar en paz como verdaderos hijos de Dios y hermanos entre nosotros. Cristo, nos recordó el papa León, es nuestra meta, nuestra compañía, nuestro ideal: <em>«Todos hacia Cristo, todos con Cristo, todos como Cristo»</em> (Vigilia con los jóvenes, 10/11/26).</p><p>Que este sea un tiempo de renovar la esperanza y encuentro con Dios y como familia suya.</p><p><strong>¡¡¡Feliz Navidad!!!</strong></p><p>Les desean <strong>Padre Juan</strong> y <strong>Padre Martín</strong>.<br><em>Comunidades de Virgen de la Esperanza, Santa Clara y Casa de María.</em></p>',
+                image: '/avisos/tiempo-de-navidad-2026-carta.jpeg',
+                hasta: '2027-01-06'
+            },
             {
                 title: '¡La Luz de la Paz de Belén está llegando!',
                 date: 'Sábado 12 de diciembre - 15 hs salida desde Medalla',
