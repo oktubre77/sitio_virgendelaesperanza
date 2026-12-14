@@ -464,8 +464,8 @@
         
         <!-- Caritas Section -->
         <!-- Donaciones Section -->
-        <!-- Los datos de pago (links, alias, campaña) se cargan en el objeto DONACIONES
-             del script principal, no acá. Lo que esté vacío allí no se muestra. -->
+        <!-- El link de pago y la campaña se cargan en el objeto DONACIONES
+             del script principal, no acá. -->
        <section id="donaciones" class="content-section hidden-section py-10 md:py-20 bg-crema-suave">
             <div class="container mx-auto px-4 md:px-6 max-w-4xl">
                 <div class="text-center mb-8 md:mb-10">
@@ -474,99 +474,49 @@
                     <p class="text-base md:text-lg text-gray-600 mt-3 max-w-2xl mx-auto">Con tu aporte llevamos viandas, abrigo y compañía a personas en situación de calle, y sostenemos la vida de nuestras comunidades.</p>
                 </div>
 
-                <!-- Campaña con meta visible. Se muestra solo si DONACIONES.campania.activa es true y tiene meta. -->
+                <!-- Campaña (por ejemplo, Nochebuena). Se muestra si DONACIONES.campania.activa es true
+                     y no paso la fecha "hasta". La barra de progreso aparece solo si hay meta en pesos. -->
                 <div id="don-campania" hidden class="bg-white rounded-xl shadow-lg border-2 border-dorado-ocre p-6 md:p-8 mb-8">
-                    <p class="text-xs uppercase tracking-widest text-dorado-ocre font-bold mb-1">Campaña</p>
-                    <h3 id="don-campania-titulo" class="text-xl md:text-2xl font-bold text-azul-profundo"></h3>
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <p class="text-xs uppercase tracking-widest text-dorado-ocre font-bold">Campaña</p>
+                        <p id="don-campania-plazo" class="text-sm font-bold text-azul-profundo"></p>
+                    </div>
+                    <h3 id="don-campania-titulo" class="text-xl md:text-2xl font-bold text-azul-profundo mt-1"></h3>
                     <p id="don-campania-desc" class="text-gray-700 mt-2"></p>
-                    <div class="mt-5">
+                    <div id="don-campania-progreso" hidden class="mt-5">
                         <div class="w-full h-4 bg-gray-200 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="don-campania-barra-wrap">
                             <div id="don-campania-barra" class="h-full bg-dorado-ocre rounded-full transition-all duration-700" style="width:0%"></div>
                         </div>
-                        <div class="flex flex-wrap justify-between gap-2 mt-2 text-sm">
-                            <span><strong id="don-campania-recaudado" class="text-azul-profundo"></strong> <span class="text-gray-500">de</span> <strong id="don-campania-meta" class="text-azul-profundo"></strong></span>
-                            <span id="don-campania-plazo" class="text-gray-500"></span>
-                        </div>
+                        <p class="mt-2 text-sm"><strong id="don-campania-recaudado" class="text-azul-profundo"></strong> <span class="text-gray-500">de</span> <strong id="don-campania-meta" class="text-azul-profundo"></strong></p>
                         <p id="don-campania-actualizado" class="text-xs text-gray-400 mt-1"></p>
                     </div>
                 </div>
 
-                <!-- Elegir: una vez o todos los meses -->
-                <div class="bg-white rounded-xl shadow-xl overflow-hidden">
-                    <div class="grid grid-cols-2 border-b border-gray-200" role="tablist" aria-label="Tipo de aporte">
-                        <button type="button" role="tab" id="don-tab-unica" aria-controls="don-panel-unica" aria-selected="true" data-don-tab="unica"
-                                class="don-tab py-4 px-2 font-bold text-sm md:text-base transition-colors">Una vez</button>
-                        <button type="button" role="tab" id="don-tab-mensual" aria-controls="don-panel-mensual" aria-selected="false" data-don-tab="mensual"
-                                class="don-tab py-4 px-2 font-bold text-sm md:text-base transition-colors">Todos los meses</button>
-                    </div>
-
-                    <!-- Panel: aporte único -->
-                    <div id="don-panel-unica" role="tabpanel" aria-labelledby="don-tab-unica" class="p-6 md:p-10">
-                        <div class="md:grid md:grid-cols-5 md:gap-10 md:items-center">
-                            <div class="md:col-span-3">
-                                <h3 class="text-xl md:text-2xl font-bold text-azul-profundo mb-2">Doná lo que puedas</h3>
-                                <p class="text-gray-600 mb-5">Elegís el monto en el siguiente paso. Podés pagar con dinero en Mercado Pago, débito o crédito.</p>
-                                <a id="don-link-unica" href="https://link.mercadopago.com.ar/caritascalle" target="_blank" rel="noopener noreferrer"
-                                   class="flex items-center justify-center gap-2 w-full text-white py-4 px-6 rounded-full text-lg font-bold shadow-md hover:shadow-lg transition-transform hover:scale-[1.02] active:scale-95"
-                                   style="background-color:#009EE3;">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/></svg>
-                                    Donar con Mercado Pago
-                                </a>
-                                <p class="text-sm text-gray-500 mt-3 text-center">Como referencia: con <strong>$5.000</strong>, lo que sale un cafecito, ya sembrás esperanza.</p>
-
-                                <!-- Transferencia: se muestra solo si DONACIONES.alias o DONACIONES.cbu tienen valor -->
-                                <div id="don-transferencia" hidden class="mt-6 bg-crema-suave rounded-lg p-4">
-                                    <p class="font-bold text-azul-profundo text-sm mb-3">¿Preferís transferir?</p>
-                                    <div id="don-alias-fila" hidden class="flex items-center justify-between gap-3 mb-2">
-                                        <span class="text-sm text-gray-600">Alias: <strong id="don-alias" class="text-azul-profundo break-all"></strong></span>
-                                        <button type="button" data-copiar="don-alias" class="don-copiar shrink-0 text-xs font-bold bg-azul-profundo text-white px-3 py-1.5 rounded-full hover:bg-dorado-ocre transition-colors">Copiar</button>
-                                    </div>
-                                    <div id="don-cbu-fila" hidden class="flex items-center justify-between gap-3 mb-2">
-                                        <span class="text-sm text-gray-600">CBU/CVU: <strong id="don-cbu" class="text-azul-profundo break-all"></strong></span>
-                                        <button type="button" data-copiar="don-cbu" class="don-copiar shrink-0 text-xs font-bold bg-azul-profundo text-white px-3 py-1.5 rounded-full hover:bg-dorado-ocre transition-colors">Copiar</button>
-                                    </div>
-                                    <p id="don-titular-fila" hidden class="text-sm text-gray-600">Titular: <strong id="don-titular" class="text-azul-profundo"></strong></p>
-                                </div>
-                            </div>
-
-                            <!-- QR: siempre visible en compu; en el celular, plegado -->
-                            <div class="md:col-span-2 mt-6 md:mt-0">
-                                <div class="hidden md:block text-center">
-                                    <img src="./qr-mercadopago.png" alt="Código QR de Mercado Pago de la Parroquia Virgen de la Esperanza" class="w-56 mx-auto rounded-lg shadow" loading="lazy">
-                                    <p class="text-sm text-gray-500 mt-3">¿Estás en la compu? Escaneá el QR con la app de Mercado Pago o de tu banco.</p>
-                                </div>
-                                <details class="md:hidden bg-crema-suave rounded-lg p-4">
-                                    <summary class="font-semibold text-azul-profundo cursor-pointer text-sm">Mostrar el QR para escanear desde otro celular</summary>
-                                    <img src="./qr-mercadopago.png" alt="Código QR de Mercado Pago de la Parroquia Virgen de la Esperanza" class="w-56 mx-auto mt-4 rounded-lg shadow" loading="lazy">
-                                </details>
-                            </div>
+                <!-- Aporte por Mercado Pago (QR de la parroquia) -->
+                <div class="bg-white rounded-xl shadow-xl p-6 md:p-10">
+                    <div class="md:grid md:grid-cols-5 md:gap-10 md:items-center">
+                        <div class="md:col-span-3">
+                            <h3 class="text-xl md:text-2xl font-bold text-azul-profundo mb-2">Doná lo que puedas</h3>
+                            <p class="text-gray-600 mb-5">Elegís el monto en el siguiente paso. Podés pagar con dinero en Mercado Pago, débito o crédito.</p>
+                            <a id="don-link-unica" href="https://link.mercadopago.com.ar/caritascalle" target="_blank" rel="noopener noreferrer"
+                               class="flex items-center justify-center gap-2 w-full text-white py-4 px-6 rounded-full text-lg font-bold shadow-md hover:shadow-lg transition-transform hover:scale-[1.02] active:scale-95"
+                               style="background-color:#009EE3;">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.314C12.438-3.248 23.534 4.735 8 15-7.534 4.736 3.562-3.248 8 1.314"/></svg>
+                                Donar con Mercado Pago
+                            </a>
+                            <p class="text-sm text-gray-500 mt-3 text-center">Como referencia: con <strong>$5.000</strong>, lo que sale un cafecito, ya sembrás esperanza.</p>
                         </div>
-                    </div>
 
-                    <!-- Panel: aporte mensual (Amigos de los Peregrinos) -->
-                    <div id="don-panel-mensual" role="tabpanel" aria-labelledby="don-tab-mensual" hidden class="p-6 md:p-10">
-                        <div class="max-w-xl mx-auto text-center">
-                            <div class="text-5xl mb-3" aria-hidden="true">🤝</div>
-                            <h3 class="text-xl md:text-2xl font-bold text-azul-profundo mb-2">Sumate a los Amigos de los Peregrinos</h3>
-                            <p class="text-gray-600 mb-6">Un aporte fijo todos los meses, del monto que elijas, nos permite planificar las recorridas y las compras con tiempo. Cada aporte, por chico que sea, hace la diferencia.</p>
-                            <!-- Con link de suscripción de Mercado Pago cargado en DONACIONES.linkMensual -->
-                            <div id="don-mensual-con-link" hidden>
-                                <a id="don-link-mensual" href="#" target="_blank" rel="noopener noreferrer"
-                                   class="flex items-center justify-center gap-2 w-full bg-dorado-ocre text-white py-4 px-6 rounded-full text-lg font-bold shadow-md hover:shadow-lg transition-transform hover:scale-[1.02] active:scale-95">
-                                    Quiero aportar todos los meses
-                                </a>
-                                <p class="text-sm text-gray-500 mt-3">Se debita solo cada mes y lo podés dar de baja cuando quieras desde tu cuenta de Mercado Pago.</p>
+                        <!-- QR: siempre visible en compu; en el celular, plegado -->
+                        <div class="md:col-span-2 mt-6 md:mt-0">
+                            <div class="hidden md:block text-center">
+                                <img src="./qr-mercadopago.png" alt="Código QR de Mercado Pago de la Parroquia Virgen de la Esperanza" class="w-56 mx-auto rounded-lg shadow" loading="lazy">
+                                <p class="text-sm text-gray-500 mt-3">¿Estás en la compu? Escaneá el QR con la app de Mercado Pago o de tu banco.</p>
                             </div>
-                            <!-- Sin link todavía: se coordina por WhatsApp -->
-                            <div id="don-mensual-sin-link">
-                                <a href="https://wa.me/5491121909764?text=Hola%2C%20quiero%20sumarme%20a%20los%20Amigos%20de%20los%20Peregrinos%20con%20un%20aporte%20mensual"
-                                   target="_blank" rel="noopener noreferrer"
-                                   class="flex items-center justify-center gap-2 w-full text-white py-4 px-6 rounded-full text-lg font-bold shadow-md hover:shadow-lg transition-transform hover:scale-[1.02] active:scale-95"
-                                   style="background-color:#25D366;">
-                                    Quiero sumarme por WhatsApp
-                                </a>
-                                <p class="text-sm text-gray-500 mt-3">Escribinos y te contamos cómo dejar tu aporte mensual.</p>
-                            </div>
+                            <details class="md:hidden bg-crema-suave rounded-lg p-4">
+                                <summary class="font-semibold text-azul-profundo cursor-pointer text-sm">Mostrar el QR para escanear desde otro celular</summary>
+                                <img src="./qr-mercadopago.png" alt="Código QR de Mercado Pago de la Parroquia Virgen de la Esperanza" class="w-56 mx-auto mt-4 rounded-lg shadow" loading="lazy">
+                            </details>
                         </div>
                     </div>
                 </div>
@@ -1909,29 +1859,21 @@
         // y a cualquier verificacion que cuente referencias huerfanas.)
 
         // --- DONACIONES ---
-        // Datos de pago de la seccion Donaciones. Lo que quede vacio NO se muestra,
-        // asi que no hace falta tocar el HTML: completar aca y listo.
+        // Datos de la seccion Donaciones. Hoy el unico medio es el QR de Mercado
+        // Pago de la parroquia (y su link de pago). Lo que quede vacio no se muestra.
         const DONACIONES = {
-            // Link de pago de Mercado Pago (aporte unico, monto libre).
+            // Link de pago de Mercado Pago (monto libre).
             linkUnico: 'https://link.mercadopago.com.ar/caritascalle',
-            // Link de suscripcion de Mercado Pago para "Amigos de los Peregrinos"
-            // (Mercado Pago > Suscripciones > crear plan > copiar link).
-            // Vacio: el boton mensual lleva a WhatsApp para coordinar.
-            linkMensual: '',
-            // Transferencia. Vacios: no se muestra el recuadro.
-            alias: '',
-            cbu: '',
-            titular: '',
-            // Campaña con meta visible (por ejemplo, Navidad). Montos en pesos.
-            // Se muestra solo con activa: true y una meta mayor a 0, y hasta el
-            // dia "hasta" INCLUSIVE. Actualizar "recaudado" y "actualizado" a mano.
+            // Campaña del momento. Se muestra con activa: true y hasta el dia
+            // "hasta" INCLUSIVE. La barra de progreso aparece solo si meta > 0:
+            // actualizar "recaudado" y "actualizado" a mano. Montos en pesos.
             campania: {
-                activa: false,
-                titulo: '',
-                descripcion: '',
+                activa: true,
+                titulo: 'Juntamos para Nochebuena',
+                descripcion: 'Lo que donés estos días nos ayuda a preparar la Nochebuena. Cualquier aporte suma.',
                 meta: 0,
                 recaudado: 0,
-                hasta: '',        // 'AAAA-MM-DD'
+                hasta: '2026-12-24',
                 actualizado: ''   // texto libre, ej. '20 de diciembre'
             }
         };
@@ -1943,61 +1885,28 @@
 
             if (DONACIONES.linkUnico) $('don-link-unica').href = DONACIONES.linkUnico;
 
-            // Pestañas: una vez / todos los meses
-            const tabs = document.querySelectorAll('.don-tab');
-            function elegirTab(cual) {
-                tabs.forEach(t => {
-                    const activa = t.dataset.donTab === cual;
-                    t.setAttribute('aria-selected', activa ? 'true' : 'false');
-                    t.classList.toggle('bg-azul-profundo', activa);
-                    t.classList.toggle('text-white', activa);
-                    t.classList.toggle('bg-white', !activa);
-                    t.classList.toggle('text-azul-profundo', !activa);
-                    $('don-panel-' + t.dataset.donTab).hidden = !activa;
-                });
-            }
-            tabs.forEach(t => t.addEventListener('click', () => elegirTab(t.dataset.donTab)));
-            elegirTab('unica');
-
-            // Mensual
-            if (DONACIONES.linkMensual) {
-                $('don-link-mensual').href = DONACIONES.linkMensual;
-                $('don-mensual-con-link').hidden = false;
-                $('don-mensual-sin-link').hidden = true;
-            }
-
-            // Transferencia
-            [['alias', 'don-alias'], ['cbu', 'don-cbu'], ['titular', 'don-titular']].forEach(([k, id]) => {
-                if (!DONACIONES[k]) return;
-                $(id).textContent = DONACIONES[k];
-                $(id + '-fila').hidden = false;
-            });
-            if (DONACIONES.alias || DONACIONES.cbu) $('don-transferencia').hidden = false;
-            document.querySelectorAll('.don-copiar').forEach(b => b.addEventListener('click', () => {
-                const texto = $(b.dataset.copiar).textContent;
-                const listo = () => { b.textContent = '¡Copiado!'; setTimeout(() => b.textContent = 'Copiar', 2000); };
-                if (navigator.clipboard) navigator.clipboard.writeText(texto).then(listo, () => {});
-            }));
-
             // Campaña
             const c = DONACIONES.campania;
             const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
-            const vigente = !c.hasta || new Date(c.hasta + 'T00:00:00') >= hoy;
-            if (c.activa && c.meta > 0 && vigente) {
-                const pct = Math.min(100, Math.round((c.recaudado / c.meta) * 100));
+            const fin = c.hasta ? new Date(c.hasta + 'T00:00:00') : null;
+            if (c.activa && c.titulo && (!fin || fin >= hoy)) {
                 $('don-campania-titulo').textContent = c.titulo;
                 $('don-campania-desc').textContent = c.descripcion;
-                $('don-campania-recaudado').textContent = pesos(c.recaudado);
-                $('don-campania-meta').textContent = pesos(c.meta);
-                $('don-campania-barra-wrap').setAttribute('aria-valuenow', pct);
-                $('don-campania-barra-wrap').setAttribute('aria-label', pct + '% de la meta');
-                if (c.hasta) {
-                    const dias = Math.round((new Date(c.hasta + 'T00:00:00') - hoy) / 86400000);
-                    $('don-campania-plazo').textContent = dias === 0 ? 'Último día' : (dias === 1 ? 'Queda 1 día' : 'Quedan ' + dias + ' días');
+                if (fin) {
+                    const dias = Math.round((fin - hoy) / 86400000);
+                    $('don-campania-plazo').textContent = dias === 0 ? '¡Último día!' : (dias === 1 ? 'Queda 1 día' : 'Quedan ' + dias + ' días');
                 }
-                if (c.actualizado) $('don-campania-actualizado').textContent = 'Actualizado el ' + c.actualizado + '.';
+                if (c.meta > 0) {
+                    const pct = Math.min(100, Math.round((c.recaudado / c.meta) * 100));
+                    $('don-campania-recaudado').textContent = pesos(c.recaudado);
+                    $('don-campania-meta').textContent = pesos(c.meta);
+                    $('don-campania-barra-wrap').setAttribute('aria-valuenow', pct);
+                    $('don-campania-barra-wrap').setAttribute('aria-label', pct + '% de la meta');
+                    if (c.actualizado) $('don-campania-actualizado').textContent = 'Actualizado el ' + c.actualizado + '.';
+                    $('don-campania-progreso').hidden = false;
+                    requestAnimationFrame(() => { $('don-campania-barra').style.width = pct + '%'; });
+                }
                 $('don-campania').hidden = false;
-                requestAnimationFrame(() => { $('don-campania-barra').style.width = pct + '%'; });
             }
 
             // Compartir
