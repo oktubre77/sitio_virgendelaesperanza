@@ -94,3 +94,4 @@ module.exports = async function handler(req, res) {
 };
 
 module.exports.claveConfigurada = claveConfigurada;
+module.exports.claveCorrecta = claveCorrecta;

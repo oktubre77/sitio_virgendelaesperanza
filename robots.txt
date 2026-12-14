@@ -5,5 +5,6 @@
 User-agent: *
 Allow: /
 Disallow: /cadena-de-favores/moderar.html
+Disallow: /bolsa-de-trabajo/moderar.html
 
 Sitemap: https://www.peregrinosdelaesperanza.org/sitemap.xml

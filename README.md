@@ -82,23 +82,21 @@ Claves en la base: `cf:com:<id>` (texto, nombre, eslabón, fecha), `cf:com:pend`
 
 Peregrinos de la Esperanza solo publica los perfiles: **en la página nunca se publican teléfonos, DNI ni direcciones**.
 Quien quiere contratar toca «Contactar por mail» y le escribe directo a la persona; si los dos quieren, después se pasan los teléfonos.
-El mail no está escrito en el HTML (se arma al tocar el botón), pero sí figura en el CSV público:
-por eso el formulario tiene que avisar que ese mail lo van a ver los empleadores.
+El mail no está escrito en el HTML: se arma al tocar el botón.
 
-### Planillas (dos, separadas a propósito)
-1. **Planilla privada**: la que recibe las respuestas del Google Form (con teléfono y todo). No se publica nunca.
-2. **Planilla pública**: otra planilla aparte, con una sola pestaña y estas columnas:
-   `codigo`, `mail`, `nombre` (nombre de pila e inicial), `oficio`, `zona`, `disponibilidad`, `experiencia`,
-   `referencia` (si/vacío), `comunidad` (si/vacío), `estado` (`publicado` u otro), `hasta` (AAAA-MM-DD, inclusiva).
-   Se puede llenar a mano o con `IMPORTRANGE` + `QUERY` trayendo solo esas columnas de la privada.
-   Archivo → Compartir → Publicar en la web → esa pestaña → CSV.
+### Cómo funciona
+1. La persona completa el formulario de la página (todos los campos obligatorios, salvo la referencia). Se valida en la página y otra vez en `api/bolsa.js`.
+2. La inscripción queda **en espera** en la misma base Upstash Redis de la cadena de favores.
+3. Quien modera entra a `/bolsa-de-trabajo/moderar.html` con la **misma clave** que los comentarios (`CADENA_CLAVE`), y aprueba o rechaza. Ahí también marca las insignias, renueva o quita perfiles.
+4. Al aprobar, el perfil recibe un código (`BT-001`…) y aparece en la página.
 
-No publicar una pestaña de la planilla privada: tiene que ser otro archivo, así el CSV no puede exponer los teléfonos.
+Se publica: nombre de pila + inicial del apellido, oficio, zona, disponibilidad, experiencia, mail e insignias.
+El apellido completo y la referencia solo los ve quien modera.
 
-### Conectar
-En `bolsa-de-trabajo/index.html`, dentro del script:
-- `FORMULARIO_URL`: enlace del Google Form. Vacío = «Quiero anotarme» abre WhatsApp.
-- `PERFILES_CSV_URL`: URL del CSV de la planilla pública. Vacío = se muestra «Todavía no hay perfiles».
+### Cuánto duran los datos (se borran solos)
+- Inscripción sin revisar: 30 días.
+- Perfil publicado: 3 meses desde que se aprueba o se renueva.
+- Rechazar o «Quitar y borrar»: se borra en el momento (sirve para las bajas que se piden por WhatsApp).
 
-Solo se muestran filas con `estado = publicado`, un `mail` válido y `hasta` vacía o no vencida.
-Para ver el diseño con perfiles de ejemplo: `/bolsa-de-trabajo/?ejemplo=1` (llevan el cartel «EJEMPLO»).
+Claves en la base: `bt:p:<id>` (datos), `bt:pend`, `bt:ok`, `bt:n` (contador de códigos), `bt:rl:<hash>` (3 envíos por hora por conexión).
+Para ver el diseño con perfiles de ejemplo: `/bolsa-de-trabajo/?ejemplo=1`.
