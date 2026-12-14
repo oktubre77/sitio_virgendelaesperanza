@@ -80,13 +80,15 @@ Claves en la base: `cf:com:<id>` (texto, nombre, eslabón, fecha), `cf:com:pend`
 
 ## Bolsa de trabajo (`/bolsa-de-trabajo/`)
 
-La parroquia solo hace de puente: **en la página nunca se publican teléfonos, DNI ni direcciones**.
-Quien quiere contratar toca «Consultar» y escribe al WhatsApp de la parroquia con el código del perfil.
+Peregrinos de la Esperanza solo publica los perfiles: **en la página nunca se publican teléfonos, DNI ni direcciones**.
+Quien quiere contratar toca «Contactar por mail» y le escribe directo a la persona; si los dos quieren, después se pasan los teléfonos.
+El mail no está escrito en el HTML (se arma al tocar el botón), pero sí figura en el CSV público:
+por eso el formulario tiene que avisar que ese mail lo van a ver los empleadores.
 
 ### Planillas (dos, separadas a propósito)
 1. **Planilla privada**: la que recibe las respuestas del Google Form (con teléfono y todo). No se publica nunca.
 2. **Planilla pública**: otra planilla aparte, con una sola pestaña y estas columnas:
-   `codigo`, `nombre` (nombre de pila e inicial), `oficio`, `zona`, `disponibilidad`, `experiencia`,
+   `codigo`, `mail`, `nombre` (nombre de pila e inicial), `oficio`, `zona`, `disponibilidad`, `experiencia`,
    `referencia` (si/vacío), `comunidad` (si/vacío), `estado` (`publicado` u otro), `hasta` (AAAA-MM-DD, inclusiva).
    Se puede llenar a mano o con `IMPORTRANGE` + `QUERY` trayendo solo esas columnas de la privada.
    Archivo → Compartir → Publicar en la web → esa pestaña → CSV.
@@ -98,5 +100,5 @@ En `bolsa-de-trabajo/index.html`, dentro del script:
 - `FORMULARIO_URL`: enlace del Google Form. Vacío = «Quiero anotarme» abre WhatsApp.
 - `PERFILES_CSV_URL`: URL del CSV de la planilla pública. Vacío = se muestra «Todavía no hay perfiles».
 
-Solo se muestran filas con `estado = publicado` y con `hasta` vacía o no vencida.
+Solo se muestran filas con `estado = publicado`, un `mail` válido y `hasta` vacía o no vencida.
 Para ver el diseño con perfiles de ejemplo: `/bolsa-de-trabajo/?ejemplo=1` (llevan el cartel «EJEMPLO»).
