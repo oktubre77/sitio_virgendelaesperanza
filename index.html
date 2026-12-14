@@ -483,6 +483,13 @@
                     </div>
                     <h3 id="don-campania-titulo" class="text-xl md:text-2xl font-bold text-azul-profundo mt-1"></h3>
                     <p id="don-campania-desc" class="text-gray-700 mt-2"></p>
+                    <a href="https://wa.me/?text=Sumate%20a%20la%20campa%C3%B1a%20%C2%ABNavidad%20con%20la%20gente%20de%20la%20calle%C2%BB.%20Cualquier%20monto%20suma%3A%20https%3A%2F%2Fwww.peregrinosdelaesperanza.org%2Fdonaciones%2F"
+                       target="_blank" rel="noopener noreferrer" id="don-campania-wa"
+                       class="inline-flex items-center gap-2 mt-4 text-white px-5 py-2.5 rounded-full font-bold text-sm shadow hover:shadow-md transition-transform hover:scale-[1.02] active:scale-95"
+                       style="background-color:#25D366;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="white" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592"/></svg>
+                        Compartir por WhatsApp
+                    </a>
                     <div id="don-campania-progreso" hidden class="mt-5">
                         <div class="w-full h-4 bg-gray-200 rounded-full overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="don-campania-barra-wrap">
                             <div id="don-campania-barra" class="h-full bg-dorado-ocre rounded-full transition-all duration-700" style="width:0%"></div>
@@ -551,7 +558,7 @@
                     <ul class="space-y-4 text-gray-700">
                         <li class="flex gap-3"><span class="text-2xl" aria-hidden="true">🧥</span><span><strong class="text-azul-profundo">Donar alimentos, abrigo o artículos de higiene.</strong> Se reciben en la parroquia, Arribeños 2466. <a href="/pastoral-de-calle/" class="text-dorado-ocre underline font-semibold">Ver qué se necesita</a></span></li>
                         <li class="flex gap-3"><span class="text-2xl" aria-hidden="true">🙋</span><span><strong class="text-azul-profundo">Dar tu tiempo.</strong> No hace falta experiencia. <a href="https://wa.me/5491121909764?text=Hola%2C%20quiero%20sumarme%20como%20voluntario" target="_blank" rel="noopener noreferrer" class="text-dorado-ocre underline font-semibold">Escribinos por WhatsApp</a></span></li>
-                        <li class="flex gap-3"><span class="text-2xl" aria-hidden="true">📣</span><span><strong class="text-azul-profundo">Contarle a alguien.</strong> Compartir esta página también ayuda. <button type="button" id="don-compartir" class="text-dorado-ocre underline font-semibold">Compartir</button></span></li>
+                        <li class="flex gap-3"><span class="text-2xl" aria-hidden="true">📣</span><span><strong class="text-azul-profundo">Contarle a alguien.</strong> Compartir esta página también ayuda. <a href="https://wa.me/?text=Ayud%C3%A1%20a%20Peregrinos%20de%20la%20Esperanza%3A%20https%3A%2F%2Fwww.peregrinosdelaesperanza.org%2Fdonaciones%2F" target="_blank" rel="noopener noreferrer" class="text-dorado-ocre underline font-semibold">Compartir por WhatsApp</a> o <button type="button" id="don-compartir" class="text-dorado-ocre underline font-semibold">por otra app</button></span></li>
                     </ul>
                 </div>
             </div>
@@ -1911,10 +1918,11 @@
 
             // Compartir
             $('don-compartir').addEventListener('click', () => {
-                const url = location.origin + '/#donaciones';
+                // /donaciones/ tiene su propia vista previa (imagen y texto) al compartirlo.
+                const url = 'https://www.peregrinosdelaesperanza.org/donaciones/';
                 const datos = { title: 'Peregrinos de la Esperanza', text: 'Sumate a sostener la misión de Peregrinos de la Esperanza', url };
                 if (navigator.share) navigator.share(datos).catch(() => {});
-                else window.open('https://wa.me/?text=' + encodeURIComponent(datos.text + ': ' + url), '_blank', 'noopener');
+                else navigator.clipboard && navigator.clipboard.writeText(url).then(() => { $('don-compartir').textContent = '¡link copiado!'; });
             });
         })();
 
