@@ -80,7 +80,7 @@ Claves en la base: `cf:com:<id>` (texto, nombre, eslabón, fecha), `cf:com:pend`
 
 ## Bolsa de trabajo (`/bolsa-de-trabajo/`)
 
-La parroquia solo publica los perfiles: **en la página nunca se publican teléfonos, DNI ni direcciones**.
+Peregrinos de la Esperanza solo publica los perfiles: **en la página nunca se publican teléfonos, DNI ni direcciones**.
 Quien quiere contratar toca «Contactar por mail» y le escribe directo a la persona; si los dos quieren, después se pasan los teléfonos.
 El mail no está escrito en el HTML (se arma al tocar el botón), pero sí figura en el CSV público:
 por eso el formulario tiene que avisar que ese mail lo van a ver los empleadores.
