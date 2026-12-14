@@ -77,3 +77,26 @@ Para habilitar la moderación (una sola vez):
 
 Límites: 5 comentarios por hora por conexión, 500 caracteres, hasta 300 en espera.
 Claves en la base: `cf:com:<id>` (texto, nombre, eslabón, fecha), `cf:com:pend` y `cf:com:ok`.
+
+## Bolsa de trabajo (`/bolsa-de-trabajo/`)
+
+La parroquia solo hace de puente: **en la página nunca se publican teléfonos, DNI ni direcciones**.
+Quien quiere contratar toca «Consultar» y escribe al WhatsApp de la parroquia con el código del perfil.
+
+### Planillas (dos, separadas a propósito)
+1. **Planilla privada**: la que recibe las respuestas del Google Form (con teléfono y todo). No se publica nunca.
+2. **Planilla pública**: otra planilla aparte, con una sola pestaña y estas columnas:
+   `codigo`, `nombre` (nombre de pila e inicial), `oficio`, `zona`, `disponibilidad`, `experiencia`,
+   `referencia` (si/vacío), `comunidad` (si/vacío), `estado` (`publicado` u otro), `hasta` (AAAA-MM-DD, inclusiva).
+   Se puede llenar a mano o con `IMPORTRANGE` + `QUERY` trayendo solo esas columnas de la privada.
+   Archivo → Compartir → Publicar en la web → esa pestaña → CSV.
+
+No publicar una pestaña de la planilla privada: tiene que ser otro archivo, así el CSV no puede exponer los teléfonos.
+
+### Conectar
+En `bolsa-de-trabajo/index.html`, dentro del script:
+- `FORMULARIO_URL`: enlace del Google Form. Vacío = «Quiero anotarme» abre WhatsApp.
+- `PERFILES_CSV_URL`: URL del CSV de la planilla pública. Vacío = se muestra «Todavía no hay perfiles».
+
+Solo se muestran filas con `estado = publicado` y con `hasta` vacía o no vencida.
+Para ver el diseño con perfiles de ejemplo: `/bolsa-de-trabajo/?ejemplo=1` (llevan el cartel «EJEMPLO»).
