@@ -14,9 +14,13 @@
 //
 // Las imágenes de 1200x630 están en /og/. Tienen nombre propio por temporada
 // para que WhatsApp no reutilice la imagen anterior que tenga guardada.
+//
+// /donaciones/ es el link para compartir la seccion Donaciones. Su HTML trae la
+// vista previa de la campaña del momento; pasada la fecha de CAMPANIA_HASTA,
+// esta funcion la cambia por una vista previa general de donaciones.
 
 export const config = {
-  matcher: '/',
+  matcher: ['/', '/donaciones', '/donaciones/'],
 };
 
 const SITIO = 'https://www.peregrinosdelaesperanza.org';
@@ -47,6 +51,16 @@ const TEMPORADAS: { desde: string; hasta: string; datos: Temporada }[] = [
     },
   },
 ];
+
+// Ultimo dia (inclusive) de la campaña que muestra donaciones/index.html.
+const CAMPANIA_HASTA = '2026-12-26';
+
+const DONACIONES_GENERAL: Temporada = {
+  titulo: 'Doná a Peregrinos de la Esperanza',
+  descripcion: 'Con tu aporte llevamos viandas, abrigo y compañía a personas en situación de calle en Hurlingham. Doná por Mercado Pago: cualquier monto suma.',
+  imagen: `${SITIO}/og-peregrinos.jpg`,
+  alt: 'Logo de Peregrinos de la Esperanza, Jubileo 2025.',
+};
 
 function hoyEnArgentina(): string {
   return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Argentina/Buenos_Aires' });
@@ -80,12 +94,17 @@ export default async function middleware(request: Request): Promise<Response | u
   // Sin return: Vercel sigue y sirve el index.html estático de siempre.
   if (!ROBOTS.test(request.headers.get('user-agent') || '')) return;
 
-  const temporada = temporadaDe(hoyEnArgentina());
+  const esDonaciones = new URL(request.url).pathname.startsWith('/donaciones');
+  const hoy = hoyEnArgentina();
+  const temporada = esDonaciones
+    ? (hoy > CAMPANIA_HASTA ? DONACIONES_GENERAL : null)
+    : temporadaDe(hoy);
   if (!temporada) return;
 
   try {
-    // /index.html no pasa por esta función (el matcher es solo '/'), así que no hay bucle.
-    const res = await fetch(new URL('/index.html', request.url));
+    // Los .../index.html no pasan por esta funcion (el matcher no los incluye), asi que no hay bucle.
+    const archivo = esDonaciones ? '/donaciones/index.html' : '/index.html';
+    const res = await fetch(new URL(archivo, request.url));
     if (!res.ok) return;
     const html = aplicarTemporada(await res.text(), temporada);
     return new Response(html, {
