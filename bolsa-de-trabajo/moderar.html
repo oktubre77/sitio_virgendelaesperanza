@@ -51,7 +51,8 @@
 
     <form id="entrar" class="caja">
         <label for="clave">Clave</label>
-        <input id="clave" type="password" autocomplete="current-password" required>
+        <input id="clave" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin:-4px 0 12px"><input type="checkbox" id="ver-clave"> Mostrar la clave</label>
         <button class="primario" type="submit">Entrar</button>
         <p id="entrar-msj" class="msj" role="status"></p>
     </form>
@@ -211,6 +212,8 @@
         cargar();
     }));
     $('salir').addEventListener('click', salir);
+    // Para ver lo que se escribió: el celular o el navegador pueden autocompletar una clave vieja.
+    $('ver-clave').addEventListener('change', e => { $('clave').type = e.target.checked ? 'text' : 'password'; });
 
     if (clave) cargar();
 </script>
