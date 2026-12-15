@@ -100,3 +100,21 @@ El apellido completo y la referencia solo los ve quien modera.
 
 Claves en la base: `bt:p:<id>` (datos), `bt:pend`, `bt:ok`, `bt:n` (contador de códigos), `bt:rl:<hash>` (3 envíos por hora por conexión).
 Para ver el diseño con perfiles de ejemplo: `/bolsa-de-trabajo/?ejemplo=1`.
+
+## Cartelera de ofertas de trabajo (`/bolsa-de-trabajo/ofertas/`)
+
+Junta en una página ofertas de trabajo de Hurlingham, Villa Tesei y William C. Morris. Tiene dos fuentes:
+
+- **Comercios y vecinos:** cargan su oferta con el formulario de la página. Nada se publica sin aprobación en `/bolsa-de-trabajo/moderar-ofertas.html` (misma clave `CADENA_CLAVE`). Sin revisar se borra a los 15 días; publicada, a los 30 (se puede renovar).
+- **Portales de empleo, vía Jooble:** `api/ofertas-actualizar.js` corre una vez por día con Vercel Cron (10:00 UTC, 7:00 de Argentina; ver `crons` en `vercel.json`) y usa la API oficial de Jooble. Cada día se reemplaza la lista entera, se descartan avisos de más de 30 días y, si la actualización deja de andar, la lista se borra sola a los 4 días.
+
+Computrabajo, Bumeran, ZonaJobs e Indeed no permiten copiar sus avisos: la página solo enlaza a sus búsquedas ya filtradas por Hurlingham.
+
+### Para activar las ofertas de portales
+
+1. Pedir la clave gratis en https://ar.jooble.org/api/about (el plan gratis permite 100 búsquedas por día; la cartelera usa 3).
+2. En Vercel → Settings → Environment Variables, cargar `JOOBLE_API_KEY` con esa clave. Opcional: `CRON_SECRET` con cualquier texto largo, para que solo Vercel pueda disparar la actualización.
+3. Volver a desplegar. Para no esperar al día siguiente, correrla a mano:
+   `curl -X POST -H "Authorization: Bearer <CADENA_CLAVE>" https://www.peregrinosdelaesperanza.org/api/ofertas-actualizar`
+
+Ejemplos de diseño: `/bolsa-de-trabajo/ofertas/?ejemplo=1`.
