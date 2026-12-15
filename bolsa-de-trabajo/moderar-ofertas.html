@@ -61,12 +61,12 @@
         <div class="barra">
             <div class="pestanas" role="tablist">
                 <button type="button" role="tab" data-estado="pend" aria-selected="true">En espera (<span id="n-pend">0</span>)</button>
-                <button type="button" role="tab" data-estado="ok" aria-selected="false">Publicadas</button>
+                <button type="button" role="tab" data-estado="ok" aria-selected="false">Publicadas de comercios</button>
             </div>
             <button type="button" class="enlace" id="salir">Salir</button>
         </div>
         <div class="caja" style="margin-bottom:16px">
-            <p style="margin:0 0 10px"><strong>Ofertas de portales (Jooble).</strong> Se actualizan solas todos los días a las 7. Si recién cargaste la clave en Vercel o querés probar, traelas ahora.</p>
+            <p style="margin:0 0 10px"><strong>Ofertas de portales (Jooble).</strong> Se actualizan solas todos los días a las 7 y se publican directo en <a href="/bolsa-de-trabajo/ofertas/#of-ext">la cartelera</a>: no pasan por esta lista. Si recién cargaste la clave en Vercel o querés probar, traelas ahora.</p>
             <button type="button" class="primario" id="actualizar">Traer ofertas de portales ahora</button>
             <p id="actualizar-msj" class="msj" role="status"></p>
         </div>
@@ -178,7 +178,7 @@
             lista.replaceChildren();
             if (!d.ofertas.length) {
                 const p = document.createElement('p');
-                p.textContent = estado === 'pend' ? 'No hay ofertas esperando revisión.' : 'Todavía no hay ofertas publicadas.';
+                p.textContent = estado === 'pend' ? 'No hay ofertas esperando revisión.' : 'Todavía no hay ofertas de comercios o vecinos publicadas. (Las de portales no se listan acá: se ven en la cartelera.)';
                 lista.appendChild(p);
             }
             d.ofertas.forEach(k => lista.appendChild(item(k)));
@@ -225,7 +225,7 @@
             const r = await fetch('/api/ofertas-actualizar', { method: 'POST', headers: { Authorization: 'Bearer ' + clave } });
             const d = await r.json().catch(() => ({}));
             if (r.ok) {
-                m.textContent = 'Listo: se trajeron ' + d.ofertas + ' ofertas' + (d.fallidas ? ' (' + d.fallidas + ' de 3 búsquedas fallaron)' : '') + '. En unos minutos aparecen en la cartelera.';
+                m.textContent = 'Listo: se trajeron ' + d.ofertas + ' ofertas' + (d.fallidas ? ' (' + d.fallidas + ' de 3 búsquedas fallaron)' : '') + '. Se publican solas (no hace falta aprobarlas) y en unos minutos aparecen en la cartelera, en «Ofertas de portales de empleo».';
             } else if (d.error === 'sin-jooble') {
                 m.textContent = 'Vercel todavía no tiene la clave JOOBLE_API_KEY. Revisá que esté cargada para Production y volvé a publicar el sitio (Redeploy).';
             } else if (d.error === 'jooble') {
