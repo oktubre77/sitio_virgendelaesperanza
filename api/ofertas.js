@@ -85,12 +85,12 @@ async function locales(db) {
 
 async function externas(db) {
   const crudo = await redis(db, 'GET', 'of:ext');
-  if (!crudo) return { actualizado: '', ofertas: [] };
+  if (!crudo) return { actualizado: '', origen: '', ofertas: [] };
   try {
     const d = JSON.parse(crudo);
-    return { actualizado: d.actualizado || '', ofertas: Array.isArray(d.ofertas) ? d.ofertas : [] };
+    return { actualizado: d.actualizado || '', origen: d.origen || '', ofertas: Array.isArray(d.ofertas) ? d.ofertas : [] };
   } catch (e) {
-    return { actualizado: '', ofertas: [] };
+    return { actualizado: '', origen: '', ofertas: [] };
   }
 }
 
@@ -106,7 +106,7 @@ module.exports = async function handler(req, res) {
       // Cambia poco: la CDN la guarda 5 minutos y así la base recibe pocas visitas.
       res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
       const [loc, ext] = await Promise.all([locales(db), externas(db)]);
-      return res.status(200).json({ locales: loc, externas: ext.ofertas, actualizado: ext.actualizado });
+      return res.status(200).json({ locales: loc, externas: ext.ofertas, actualizado: ext.actualizado, origen: ext.origen });
     }
     res.setHeader('Cache-Control', 'no-store');
     if (req.method !== 'POST') {

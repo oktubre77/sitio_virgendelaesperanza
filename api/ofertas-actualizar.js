@@ -37,7 +37,10 @@ const POR_BUSQUEDA = 50;
 const MAX_OFERTAS = 150;
 const ANTIGUEDAD_MAX_MS = 30 * 24 * 3600 * 1000;
 const VIDA_LISTA_S = 4 * 24 * 3600;
-const MINIMO_ENTRE_CORRIDAS_MS = 20 * 3600 * 1000;
+// Solo frena pedidos repetidos de Vercel Cron. Las corridas a mano no cuentan:
+// antes contaban, y una corrida a mano a la tarde hacía que la automática de la
+// mañana siguiente se salteara.
+const MINIMO_ENTRE_CORRIDAS_MS = 12 * 3600 * 1000;
 const INTENTOS_FALLIDOS_POR_HORA = 10;
 
 // Avisos que suelen ser engaños o no son empleo: no se muestran.
@@ -126,7 +129,7 @@ function esCron(req) {
   const dada = String(req.headers.authorization || '');
   if (process.env.CRON_SECRET) return dada === 'Bearer ' + process.env.CRON_SECRET;
   // Sin CRON_SECRET configurado, el pedido de Vercel Cron llega sin clave: se
-  // acepta, pero solo una vez cada 20 horas (ver abajo), así nadie puede usarlo
+  // acepta, pero solo una vez cada 12 horas (ver abajo), así nadie puede usarlo
   // para gastar las búsquedas del día.
   return /vercel-cron/i.test(String(req.headers['user-agent'] || ''));
 }
@@ -155,11 +158,13 @@ module.exports = async function handler(req, res) {
   const host = String(process.env.JOOBLE_HOST || 'ar.jooble.org').trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
 
   try {
-    const ultima = Number(await redis(db, 'GET', 'of:ext:ultima')) || 0;
-    if (quien === 'cron' && Date.now() - ultima < MINIMO_ENTRE_CORRIDAS_MS) {
-      return res.status(200).json({ ok: true, salteada: 'ya se actualizó hoy' });
+    if (quien === 'cron') {
+      const ultima = Number(await redis(db, 'GET', 'of:ext:ultima-cron')) || 0;
+      if (Date.now() - ultima < MINIMO_ENTRE_CORRIDAS_MS) {
+        return res.status(200).json({ ok: true, salteada: 'ya corrió hace menos de 12 horas' });
+      }
+      await redis(db, 'SET', 'of:ext:ultima-cron', Date.now());
     }
-    await redis(db, 'SET', 'of:ext:ultima', Date.now());
 
     const resultados = await Promise.allSettled(BUSQUEDAS.map(b => buscar(host, clave, b)));
     const fallidas = resultados.filter(r => r.status === 'rejected');
@@ -170,7 +175,7 @@ module.exports = async function handler(req, res) {
     }
     const ofertas = combinar(resultados.filter(r => r.status === 'fulfilled').map(r => r.value));
     const actualizado = new Date().toISOString();
-    await redis(db, 'SET', 'of:ext', JSON.stringify({ actualizado, ofertas }), 'EX', VIDA_LISTA_S);
+    await redis(db, 'SET', 'of:ext', JSON.stringify({ actualizado, origen: quien === 'cron' ? 'automatica' : 'manual', ofertas }), 'EX', VIDA_LISTA_S);
     return res.status(200).json({ ok: true, ofertas: ofertas.length, fallidas: fallidas.length, actualizado });
   } catch (err) {
     console.error('ofertas-actualizar:', err.message);
