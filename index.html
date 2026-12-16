@@ -321,6 +321,48 @@
                 </div>
             </div>
 
+            <!-- =================================================================
+                 LO QUE NOS DICEN (testimonios)
+
+                 Para sumar uno, agregar un objeto al array TESTIMONIOS de abajo:
+                   { texto: "Frase corta.", nombre: "Nombre de pila" }
+                 Reglas: solo nombre de pila (nunca apellido ni barrio), frase
+                 corta y con permiso de la persona antes de publicarla.
+                 Con uno se ve centrado; con dos o mas se arma una grilla.
+                 ================================================================= -->
+            <div class="container mx-auto px-4 md:px-6 pb-8 md:pb-16">
+                <div class="rounded-xl px-5 py-8 md:px-10 md:py-12 text-center" style="background-color:#F7F1E3;">
+                    <p class="text-xs uppercase tracking-widest font-bold mb-2" style="color:#B8862B;">Lo que nos dicen</p>
+                    <h2 class="text-2xl md:text-4xl font-bold font-serif mb-6 md:mb-8" style="color:#14284B;">Palabras que nos dan fuerza</h2>
+                    <div id="testimonios" class="grid gap-5 md:gap-8 max-w-3xl mx-auto"></div>
+                </div>
+            </div>
+            <script>
+              (() => {
+                const TESTIMONIOS = [
+                  { texto: "No es nada fácil lo que hacen, es estrictamente amoroso y evangélico. ¡Gracias, gracias, muchas gracias!", nombre: "Stella" },
+                ];
+                const cont = document.getElementById("testimonios");
+                if (!cont || !TESTIMONIOS.length) { if (cont) cont.closest(".container").remove(); return; }
+                if (TESTIMONIOS.length > 1) cont.classList.add("md:grid-cols-2");
+                TESTIMONIOS.forEach(t => {
+                  const fig = document.createElement("figure");
+                  fig.className = "bg-white rounded-xl shadow-md p-6 md:p-8 relative";
+                  fig.style.borderTop = "4px solid #B8862B";
+                  const q = document.createElement("blockquote");
+                  q.className = "font-serif text-lg md:text-2xl leading-relaxed";
+                  q.style.color = "#14284B";
+                  q.textContent = "«" + t.texto + "»";
+                  const cap = document.createElement("figcaption");
+                  cap.className = "mt-4 text-sm md:text-base font-bold";
+                  cap.style.color = "#B8862B";
+                  cap.textContent = "— " + t.nombre;
+                  fig.append(q, cap);
+                  cont.append(fig);
+                });
+              })();
+            </script>
+
             <!-- Instagram -->
             <div class="container mx-auto px-4 md:px-6 pb-8 md:pb-16">
                 <div class="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
