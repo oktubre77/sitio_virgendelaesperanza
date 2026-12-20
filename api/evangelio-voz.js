@@ -28,7 +28,8 @@ const FORMATO = 'audio-24khz-48kbitrate-mono-mp3';
 
 function configuracion(env = process.env) {
   const clave = (env.AZURE_SPEECH_KEY || '').trim();
-  const region = (env.AZURE_SPEECH_REGION || '').trim().toLowerCase();
+  // "East US" o " eastus " quedan como eastus.
+  const region = (env.AZURE_SPEECH_REGION || '').toLowerCase().replace(/\s+/g, '');
   if (!clave || !/^[a-z0-9]+$/.test(region)) return null;
   const voz = (env.AZURE_SPEECH_VOICE || '').trim();
   const velocidad = (env.AZURE_SPEECH_RATE || '').trim();
@@ -123,6 +124,15 @@ async function conCorte(ms, fn) {
   try { return await fn(ctrl.signal); } finally { clearTimeout(corte); }
 }
 
+// Causa de una falla de red: fetch() solo dice "fetch failed" y deja el
+// motivo real (ENOTFOUND, ECONNREFUSED, certificado…) en e.cause.
+function causa(e) {
+  if (e && e.name === 'AbortError') return 'tiempo agotado';
+  const c = e && e.cause;
+  const detalle = c && (c.code || c.message);
+  return String(detalle || (e && e.message) || 'error desconocido');
+}
+
 async function leerFeed() {
   const r = await conCorte(8000, signal => fetch(FEEDS.lectio, {
     signal,
@@ -130,7 +140,7 @@ async function leerFeed() {
       'User-Agent': 'Mozilla/5.0 (compatible; PeregrinosDeLaEsperanza/1.0; +https://www.peregrinosdelaesperanza.org)',
       Accept: 'application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8',
     },
-  }));
+  })).catch(e => { throw new Error(`Vatican News: ${causa(e)}`); });
   if (!r.ok) throw new Error(`Vatican News respondió HTTP ${r.status}`);
   return parsear(await r.text());
 }
@@ -146,7 +156,7 @@ async function sintetizar(texto, cfg) {
       'User-Agent': 'PeregrinosDeLaEsperanza',
     },
     body: ssml(texto, cfg),
-  }));
+  })).catch(e => { throw new Error(`Azure Speech (región ${cfg.region}): ${causa(e)}`); });
   if (!r.ok) throw new Error(`Azure Speech respondió HTTP ${r.status}`);
   return Buffer.from(await r.arrayBuffer());
 }
@@ -161,7 +171,6 @@ function error(res, codigo, mensaje, detalle) {
 // Motivo corto y sin datos sensibles (solo el paso y el código HTTP), para
 // poder ver qué falló sin entrar a los logs de Vercel.
 function motivo(e) {
-  if (e && e.name === 'AbortError') return 'tiempo agotado esperando la respuesta';
   return String((e && e.message) || 'error desconocido').slice(0, 120);
 }
 
