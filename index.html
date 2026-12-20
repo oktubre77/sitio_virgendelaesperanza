@@ -1903,6 +1903,24 @@
             return '';
         }
 
+        // Voz sintetica natural (Azure, voz argentina) que lee el Evangelio del
+        // feed: la genera /api/evangelio-voz una vez por dia. Si la funcion no
+        // esta configurada responde 503 y se pasa al audio de Vatican News.
+        const VOZ_NATURAL = {
+            url: fecha => `/api/evangelio-voz?fecha=${encodeURIComponent(fecha)}`,
+            credito: 'Voz sintética, con el texto de Vatican News.'
+        };
+
+        async function buscarVozNatural(fecha) {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha || '')) return '';
+            const url = VOZ_NATURAL.url(fecha);
+            try {
+                const r = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
+                if (r.ok && /^audio\//i.test(r.headers.get('content-type') || '')) return url;
+            } catch (e) { /* sin conexion o sin configurar: se sigue */ }
+            return '';
+        }
+
         // Arma el reproductor con la primera fuente que funcione. Si un archivo no
         // carga se pasa a la siguiente; si no queda ninguna, se oculta el bloque.
         function mostrarAudio(fuentes) {
@@ -1957,6 +1975,7 @@
             // todavia no salio); sin feed, con la fecha de hoy.
             let fechaAudio = hoy;
             let vaticano = null;
+            let hayTexto = false;
 
             try {
                 const data = await leerFeedVaticano('lectio', LECTIO_RSS_URL);
@@ -1972,6 +1991,7 @@
                 if (!cuerpo) throw new Error('El item no trae texto');
 
                 caja.innerHTML = cuerpo;
+                hayTexto = true;
                 if (elTitulo) elTitulo.textContent = elegido.title || 'Palabra del día';
                 if (elFecha) elFecha.textContent = fechaLegible(fechaDelLectio(elegido));
                 if (elFuente && elegido.link) elFuente.href = elegido.link;
@@ -1985,8 +2005,17 @@
                 if (elFecha) elFecha.textContent = '';
             }
 
-            const propio = await buscarAudioPropio(fechaAudio);
-            mostrarAudio([propio && { url: propio, credito: AUDIO_PROPIO.credito }, vaticano]);
+            // Orden: grabacion propia del dia, voz natural, audio de Vatican News.
+            // La voz natural solo se ofrece si hay texto del feed para leer.
+            const [propio, voz] = await Promise.all([
+                buscarAudioPropio(fechaAudio),
+                hayTexto ? buscarVozNatural(fechaAudio) : ''
+            ]);
+            mostrarAudio([
+                propio && { url: propio, credito: AUDIO_PROPIO.credito },
+                voz && { url: voz, credito: VOZ_NATURAL.credito },
+                vaticano
+            ]);
         }
 
         initLectio();

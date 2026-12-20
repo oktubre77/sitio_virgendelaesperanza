@@ -118,3 +118,30 @@ Computrabajo, Bumeran, ZonaJobs e Indeed no permiten copiar sus avisos: la pági
    `curl -X POST -H "Authorization: Bearer <CADENA_CLAVE>" https://www.peregrinosdelaesperanza.org/api/ofertas-actualizar`
 
 Ejemplos de diseño: `/bolsa-de-trabajo/ofertas/?ejemplo=1`.
+
+## Evangelio del día con voz natural (`/api/evangelio-voz`)
+
+La sección Lectio del inicio ofrece el audio del Evangelio en este orden:
+1. La grabación propia del día, si está en `audio/evangelio/` (ver `audio/evangelio/LEEME.md`).
+2. Una voz sintética natural en español de Argentina (Azure AI Speech), que lee el
+   Evangelio y la palabra del día del feed de Vatican News.
+3. El audio de Vatican News.
+
+La voz se genera una vez por fecha y queda guardada en la CDN de Vercel. El Evangelio
+con su reflexión son unos 3.000 caracteres por día (unos 100.000 por mes), dentro del
+plan gratuito F0 de Azure Speech (500.000 caracteres de voz neuronal por mes).
+
+### Conectar la voz (una sola vez)
+1. En el portal de Azure, crear un recurso **Speech** con el plan de precios **Free F0**.
+2. En el recurso, abrir **Keys and Endpoint** y copiar una clave (**KEY 1**) y la
+   región (**Location/Region**, por ejemplo `eastus`).
+3. En Vercel, abrir el proyecto → **Settings** → **Environment Variables** y cargar:
+   - `AZURE_SPEECH_KEY`: la clave.
+   - `AZURE_SPEECH_REGION`: la región.
+   - Opcional `AZURE_SPEECH_VOICE`: la voz. Por defecto `es-AR-TomasNeural`
+     (masculina); `es-AR-ElenaNeural` es femenina.
+   - Opcional `AZURE_SPEECH_RATE`: la velocidad, por defecto `-8%` (un poco más pausada).
+4. Volver a desplegar (Deployments → Redeploy).
+
+Sin esas variables la función responde 503 y el sitio sigue usando el audio de
+Vatican News, como hasta ahora.

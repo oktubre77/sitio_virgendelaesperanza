@@ -98,3 +98,7 @@ module.exports = async (req, res) => {
     res.status(502).json({ status: 'error', message: 'No se pudo leer el feed' });
   }
 };
+
+module.exports.FEEDS = FEEDS;
+module.exports.parsear = parsear;
+module.exports.decodificar = decodificar;
