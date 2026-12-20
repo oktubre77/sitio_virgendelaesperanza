@@ -55,7 +55,7 @@ function parsear(xml) {
       pubDate: etiqueta(it, 'pubDate'),
       description: etiqueta(it, 'description'),
       content: etiqueta(it, 'content:encoded'),
-      enclosure: { link: enclosure(it) },
+      enclosure: { link: enclosure(it), duration: etiqueta(it, 'itunes:duration') },
     });
   }
   return items;

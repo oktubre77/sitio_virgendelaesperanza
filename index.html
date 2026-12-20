@@ -491,6 +491,23 @@
                         <p id="lectio-fecha" class="text-sm text-white/70"></p>
                         <h3 id="lectio-titulo" class="text-xl font-bold font-serif">Palabra del día</h3>
                     </div>
+                    <!-- Audio del dia: primero se busca la grabacion propia del dia en
+                         /audio/evangelio/AAAA-MM-DD.mp3 (o .m4a); si no esta, el mp3 que trae
+                         el RSS de Vatican News. Queda oculto hasta que initLectio encuentra uno.
+                         Va arriba del texto para que en el celular se vea sin hacer scroll.
+                         preload="none": no se baja nada (unos 6 MB) hasta que tocan Play. -->
+                    <div id="lectio-audio" hidden class="px-6 pt-5">
+                        <div class="bg-crema-suave rounded-lg p-4 border border-gray-200">
+                            <p class="flex items-center gap-2 font-bold text-azul-profundo mb-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true" class="text-dorado-ocre shrink-0"><path d="M8 3a5 5 0 0 0-5 5v1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a6 6 0 1 1 12 0v5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1V8a5 5 0 0 0-5-5"/></svg>
+                                <span>Escuchar el Evangelio de hoy</span>
+                            </p>
+                            <audio id="lectio-audio-player" controls preload="none" class="w-full">
+                                Tu navegador no puede reproducir este audio.
+                            </audio>
+                            <p id="lectio-audio-credito" class="text-xs text-gray-500 mt-2"></p>
+                        </div>
+                    </div>
                     <!-- space-y-4: Tailwind quita los margenes por defecto de <p>, y el
                          feed trae una decena de parrafos seguidos. Sin esto las lecturas
                          quedan como un solo muro de texto, sin respiro entre una y otra. -->
@@ -1862,6 +1879,72 @@
             return String(html).replace(/<(?!\/?p\b)[^>]*>/gi, '').trim();
         }
 
+        // Grabacion propia del Evangelio. Para sumar la de un dia alcanza con subir
+        // el archivo a /audio/evangelio/ con la fecha como nombre: 2026-12-21.mp3
+        // (o .m4a, el formato de las notas de voz del iPhone). Los dias sin archivo
+        // suena el audio de Vatican News. Instrucciones en audio/evangelio/LEEME.md.
+        const AUDIO_PROPIO = {
+            carpeta: '/audio/evangelio/',
+            extensiones: ['mp3', 'm4a'],
+            credito: 'Leído por German, de Peregrinos de la Esperanza.'
+        };
+
+        // HEAD: pregunta si el archivo existe sin bajarlo. Se mira el tipo para no
+        // confundir una pagina de error con un audio.
+        async function buscarAudioPropio(fecha) {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha || '')) return '';
+            for (const ext of AUDIO_PROPIO.extensiones) {
+                const url = `${AUDIO_PROPIO.carpeta}${fecha}.${ext}`;
+                try {
+                    const r = await fetch(url, { method: 'HEAD', cache: 'no-cache' });
+                    if (r.ok && /^audio\//i.test(r.headers.get('content-type') || '')) return url;
+                } catch (e) { /* sin conexion o sin archivo: se sigue */ }
+            }
+            return '';
+        }
+
+        // Arma el reproductor con la primera fuente que funcione. Si un archivo no
+        // carga se pasa a la siguiente; si no queda ninguna, se oculta el bloque.
+        function mostrarAudio(fuentes) {
+            const bloque = document.getElementById('lectio-audio');
+            const player = document.getElementById('lectio-audio-player');
+            const credito = document.getElementById('lectio-audio-credito');
+            if (!bloque || !player) return;
+            const lista = fuentes.filter(f => f && f.url);
+            let i = -1;
+            const siguiente = () => {
+                i++;
+                if (i >= lista.length) { bloque.hidden = true; player.removeAttribute('src'); return false; }
+                player.src = lista[i].url;
+                if (credito) credito.textContent = lista[i].credito;
+                return true;
+            };
+            player.addEventListener('error', () => {
+                const sonaba = !player.paused || player.currentTime > 0;
+                if (siguiente() && sonaba) player.play().catch(() => {});
+            });
+            if (siguiente()) bloque.hidden = false;
+        }
+
+        // El mp3 viene de un tercero: solo se acepta https de media.vaticannews.va,
+        // que es donde lo publica el feed (verificado el 20/12/2026).
+        function audioDelLectio(item) {
+            const url = (item.enclosure && item.enclosure.link) || '';
+            return /^https:\/\/media\.vaticannews\.va\/[^\s"'<>]+\.mp3$/i.test(url) ? url : '';
+        }
+
+        // /api/rss la manda como "00:06:09" (itunes:duration); rss2json, en segundos.
+        function duracionLegible(d) {
+            let seg = Number(d);
+            if (!Number.isFinite(seg)) {
+                const partes = String(d || '').split(':').map(Number);
+                if (!partes.length || partes.some(n => !Number.isFinite(n))) return '';
+                seg = partes.reduce((acc, n) => acc * 60 + n, 0);
+            }
+            const min = Math.round(seg / 60);
+            return min > 0 ? `${min} min · ` : '';
+        }
+
         async function initLectio() {
             const caja = document.getElementById('lectio-contenido');
             const elFecha = document.getElementById('lectio-fecha');
@@ -1869,10 +1952,15 @@
             const elFuente = document.getElementById('lectio-fuente');
             if (!caja) return;
 
+            const hoy = new Date().toLocaleDateString('en-CA');
+            // El audio va con el dia que se muestra (puede ser ayer si el de hoy
+            // todavia no salio); sin feed, con la fecha de hoy.
+            let fechaAudio = hoy;
+            let vaticano = null;
+
             try {
                 const data = await leerFeedVaticano('lectio', LECTIO_RSS_URL);
 
-                const hoy = new Date().toLocaleDateString('en-CA');
                 const fechados = data.items.filter(i => fechaDelLectio(i));
                 // El de hoy; si todavia no salio, el mas reciente que ya paso.
                 const elegido = fechados.find(i => fechaDelLectio(i) === hoy)
@@ -1887,11 +1975,18 @@
                 if (elTitulo) elTitulo.textContent = elegido.title || 'Palabra del día';
                 if (elFecha) elFecha.textContent = fechaLegible(fechaDelLectio(elegido));
                 if (elFuente && elegido.link) elFuente.href = elegido.link;
+
+                fechaAudio = fechaDelLectio(elegido) || hoy;
+                const url = audioDelLectio(elegido);
+                if (url) vaticano = { url, credito: `${duracionLegible(elegido.enclosure.duration)}Audio de Vatican News.` };
             } catch (error) {
                 console.error('No se pudieron cargar las lecturas del día:', error);
                 caja.innerHTML = '<p class="text-gray-600">No pudimos cargar las lecturas de hoy en este momento. Podés leerlas directamente en Vatican News, con el botón de abajo.</p>';
                 if (elFecha) elFecha.textContent = '';
             }
+
+            const propio = await buscarAudioPropio(fechaAudio);
+            mostrarAudio([propio && { url: propio, credito: AUDIO_PROPIO.credito }, vaticano]);
         }
 
         initLectio();
