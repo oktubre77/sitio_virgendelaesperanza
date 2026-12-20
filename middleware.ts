@@ -18,16 +18,23 @@
 // /donaciones/ es el link para compartir la seccion Donaciones. Su HTML trae la
 // vista previa de la campaña del momento; pasada la fecha de CAMPANIA_HASTA,
 // esta funcion la cambia por una vista previa general de donaciones.
+//
+// /evangelio/?fecha=AAAA-MM-DD es el link que arma el boton Compartir de la
+// pagina del Evangelio. Para ese link la vista previa dice el dia y la cita
+// ("Evangelio del domingo 20 de diciembre · Lucas 1, 26-38") y la primera frase.
+// Cada dia tiene su propio link, asi que WhatsApp no muestra la vista previa
+// guardada de otro dia. Sin fecha (o si el feed no la trae) queda la vista
+// previa general que ya trae evangelio/index.html.
 
 export const config = {
-  matcher: ['/', '/donaciones', '/donaciones/'],
+  matcher: ['/', '/donaciones', '/donaciones/', '/evangelio', '/evangelio/'],
 };
 
 const SITIO = 'https://www.peregrinosdelaesperanza.org';
 
 const ROBOTS = /whatsapp|facebookexternalhit|facebookcatalog|meta-externalagent|facebot|twitterbot|telegrambot|slackbot|discordbot|linkedinbot|skypeuripreview|pinterest|embedly|redditbot|applebot|iframely|vkshare|viber/i;
 
-type Temporada = { titulo: string; descripcion: string; imagen: string; alt: string };
+type Temporada = { titulo: string; descripcion: string; imagen: string; alt: string; url?: string };
 
 const TEMPORADAS: { desde: string; hasta: string; datos: Temporada }[] = [
   {
@@ -82,6 +89,10 @@ function aplicarTemporada(html: string, t: Temporada): string {
   poner('name', 'twitter:title', t.titulo);
   poner('name', 'twitter:description', t.descripcion);
   poner('name', 'twitter:image', t.imagen);
+  if (t.url) {
+    poner('property', 'og:url', t.url);
+    html = html.replace(/<title>[^<]*<\/title>/, `<title>${escaparAtributo(t.titulo)}</title>`);
+  }
   return html;
 }
 
@@ -90,9 +101,104 @@ function temporadaDe(hoy: string): Temporada | null {
   return t ? t.datos : null;
 }
 
+// --- Evangelio del dia ---
+
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+
+// "2026-12-20" → "domingo 20 de diciembre". Se arma a mano para no depender
+// de los datos de idioma del servidor.
+function fechaLegible(iso: string): string {
+  const [a, m, d] = iso.split('-').map(Number);
+  const dia = new Date(Date.UTC(a, m - 1, d)).getUTCDay();
+  return `${DIAS[dia]} ${d} de ${MESES[m - 1]}`;
+}
+
+// El feed trae las tildes como entidades (&aacute;, &ntilde;, &laquo;…).
+const MARCAS: Record<string, string> = { acute: '\u0301', grave: '\u0300', tilde: '\u0303', uml: '\u0308', circ: '\u0302' };
+const ENTIDADES: Record<string, string> = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', iexcl: '¡', iquest: '¿', laquo: '«', raquo: '»',
+  ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', hellip: '…', mdash: '—', ndash: '–', ccedil: 'ç',
+};
+function decodificar(s: string): string {
+  return s
+    .replace(/&([a-zA-Z])(acute|grave|tilde|uml|circ);/g, (_t, letra, marca) => (letra + MARCAS[marca]).normalize('NFC'))
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (todo, e) => {
+      if (e[0] === '#') {
+        const n = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+        return Number.isFinite(n) && n > 0 && n < 0x110000 ? String.fromCodePoint(n) : todo;
+      }
+      return ENTIDADES[e] ?? ENTIDADES[e.toLowerCase()] ?? todo;
+    });
+}
+
+function parrafos(html: string): string[] {
+  return String(html || '').split(/<\/p>/i)
+    .map(p => decodificar(p.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+}
+
+const CITA = /^(Mateo|Marcos|Lucas|Juan)\s+\d+\s*,\s*\d/i;
+
+// Cita y primera frase del Evangelio del item (mismo criterio que la pagina).
+function citaYFrase(html: string): { cita: string; frase: string } {
+  const ps = parrafos(html);
+  let i = ps.findIndex(p => /^lectura del santo evangelio/i.test(p));
+  if (i < 0) i = ps.findIndex(p => CITA.test(p) && p.length < 60);
+  if (i < 0) return { cita: '', frase: '' };
+  const ev = ps.slice(i);
+  const iCita = ev.slice(0, 2).findIndex(p => CITA.test(p) && p.length < 60);
+  const cita = iCita >= 0 ? ev[iCita] : '';
+  const texto = ev[(iCita >= 0 ? iCita : 0) + 1] || '';
+  const m = /^(.{20,170}?[.!?;:])(\s|$)/.exec(texto);
+  const frase = m ? m[1] : (texto.length > 150 ? texto.slice(0, 150).replace(/\s+\S*$/, '') + '…' : texto);
+  return { cita, frase };
+}
+
+type ItemFeed = { link?: string; description?: string; content?: string };
+
+async function vistaEvangelio(request: Request): Promise<Temporada | null> {
+  const fecha = new URL(request.url).searchParams.get('fecha') || '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return null;
+  // /api/rss ya tiene el feed en la CDN: no se le pide nada nuevo a Vatican News.
+  const res = await fetch(new URL('/api/rss?feed=lectio', request.url));
+  if (!res.ok) return null;
+  const data = await res.json() as { items?: ItemFeed[] };
+  const ruta = `/${fecha.replace(/-/g, '/')}.html`;
+  const item = (data.items || []).find(i => (i.link || '').endsWith(ruta));
+  if (!item) return null;
+  const { cita, frase } = citaYFrase(item.description || item.content || '');
+  return {
+    titulo: `Evangelio del ${fechaLegible(fecha)}${cita ? ` · ${cita}` : ''}`,
+    descripcion: `${frase ? `«${frase}» ` : ''}Leelo y escuchalo en Peregrinos de la Esperanza.`,
+    imagen: `${SITIO}/og/og-evangelio.jpg`,
+    alt: 'Biblia abierta iluminada y el texto «La Palabra de cada día. Para leer y escuchar».',
+    url: `${SITIO}/evangelio/?fecha=${fecha}`,
+  };
+}
+
 export default async function middleware(request: Request): Promise<Response | undefined> {
   // Sin return: Vercel sigue y sirve el index.html estático de siempre.
   if (!ROBOTS.test(request.headers.get('user-agent') || '')) return;
+
+  if (new URL(request.url).pathname.startsWith('/evangelio')) {
+    try {
+      const vista = await vistaEvangelio(request);
+      if (!vista) return;
+      // /evangelio/index.html no pasa por esta funcion (el matcher no lo incluye).
+      const res = await fetch(new URL('/evangelio/index.html', request.url));
+      if (!res.ok) return;
+      return new Response(aplicarTemporada(await res.text(), vista), {
+        status: 200,
+        headers: {
+          'content-type': 'text/html; charset=utf-8',
+          'cache-control': 'public, max-age=0, s-maxage=3600',
+        },
+      });
+    } catch {
+      return;
+    }
+  }
 
   const esDonaciones = new URL(request.url).pathname.startsWith('/donaciones');
   const hoy = hoyEnArgentina();

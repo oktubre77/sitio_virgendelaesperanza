@@ -31,6 +31,10 @@ Instagram: https://www.instagram.com/peregrinosdelaesperanza2026
   a 800 años de su muerte, y el origen de Santa Clara.
 - [La Virgen María](https://www.peregrinosdelaesperanza.org/virgen-maria/): María en la Biblia,
   los dogmas marianos y sus advocaciones.
+- [Evangelio de hoy](https://www.peregrinosdelaesperanza.org/evangelio/): el
+  Evangelio de la misa de cada día con la palabra del día de Vatican News y las
+  otras lecturas, para leer o escuchar. Con ?fecha=AAAA-MM-DD muestra el de ese
+  día (unas dos semanas hacia atrás).
 - [Santo Rosario](https://www.peregrinosdelaesperanza.org/santo-rosario/): Rosario guiado paso a
   paso con los misterios de cada día y su cita bíblica, cómo se reza y su historia.
 - [Quiz de Adviento](https://www.peregrinosdelaesperanza.org/adviento/): diez preguntas sobre el

@@ -514,7 +514,14 @@
                     <div id="lectio-contenido" class="px-6 py-6 text-gray-700 leading-relaxed space-y-4">
                         <p class="text-gray-500">Buscando las lecturas de hoy…</p>
                     </div>
-                    <div class="px-6 pb-6">
+                    <!-- La pagina propia del Evangelio (/evangelio/) tiene su vista previa
+                         para WhatsApp; esta seccion del inicio no, porque comparte la del sitio.
+                         Por eso Compartir manda el link de esa pagina con la fecha del dia. -->
+                    <div class="px-6 pb-6 flex flex-wrap gap-3">
+                        <a href="/evangelio/" class="inline-block bg-azul-profundo text-white px-4 py-2 rounded-full hover:bg-opacity-90 transition-colors">Abrir la página del Evangelio</a>
+                        <a id="lectio-compartir" href="https://wa.me/?text=Evangelio%20de%20hoy%3A%20https%3A%2F%2Fwww.peregrinosdelaesperanza.org%2Fevangelio%2F"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-block text-white px-4 py-2 rounded-full hover:opacity-90 transition-opacity" style="background-color:#1EA952;">Compartir por WhatsApp</a>
                         <a id="lectio-fuente" href="https://www.vaticannews.va/es/evangelio-de-hoy.html"
                            target="_blank" rel="noopener noreferrer"
                            class="inline-block bg-dorado-ocre text-white px-4 py-2 rounded-full hover:bg-opacity-90 transition-colors">Leer en Vatican News</a>
@@ -665,6 +672,7 @@
                         <li><a href="#vaticano" class="text-gray-300 hover:text-dorado-ocre transition">Vaticano</a></li>
                         <li><a href="/pastoral-de-calle/" class="text-gray-300 hover:text-dorado-ocre transition">Pastoral de Calle</a></li>
                         <li><a href="#lectio" class="text-gray-300 hover:text-dorado-ocre transition">Lectio del Día</a></li>
+                        <li><a href="/evangelio/" class="text-gray-300 hover:text-dorado-ocre transition">Evangelio de hoy</a></li>
                         <li><a href="/caritas/" class="text-gray-300 hover:text-dorado-ocre transition">Cáritas</a></li>
                         <li><a href="/virgen-maria/" class="text-gray-300 hover:text-dorado-ocre transition">La Virgen María</a></li>
                         <li><a href="/santo-rosario/" class="text-gray-300 hover:text-dorado-ocre transition">Santo Rosario</a></li>
@@ -1963,6 +1971,16 @@
             return min > 0 ? `${min} min · ` : '';
         }
 
+        // Boton Compartir: link a la pagina del Evangelio con la fecha del dia
+        // que se muestra (asi WhatsApp arma la vista previa de ese dia).
+        function compartirLectio(fecha) {
+            const boton = document.getElementById('lectio-compartir');
+            if (!boton || !/^\d{4}-\d{2}-\d{2}$/.test(fecha || '')) return;
+            const url = `https://www.peregrinosdelaesperanza.org/evangelio/?fecha=${fecha}`;
+            const texto = `📖 Evangelio del ${fechaLegible(fecha).replace(',', '')}\nLeelo y escuchalo: ${url}`;
+            boton.href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+        }
+
         async function initLectio() {
             const caja = document.getElementById('lectio-contenido');
             const elFecha = document.getElementById('lectio-fecha');
@@ -1997,6 +2015,7 @@
                 if (elFuente && elegido.link) elFuente.href = elegido.link;
 
                 fechaAudio = fechaDelLectio(elegido) || hoy;
+                compartirLectio(fechaAudio);
                 const url = audioDelLectio(elegido);
                 if (url) vaticano = { url, credito: `${duracionLegible(elegido.enclosure.duration)}Audio de Vatican News.` };
             } catch (error) {
