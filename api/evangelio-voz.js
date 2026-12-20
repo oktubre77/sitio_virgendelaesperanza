@@ -151,9 +151,18 @@ async function sintetizar(texto, cfg) {
   return Buffer.from(await r.arrayBuffer());
 }
 
-function error(res, codigo, mensaje) {
+function error(res, codigo, mensaje, detalle) {
   res.setHeader('Cache-Control', 'no-store');
-  res.status(codigo).json({ status: 'error', message: mensaje });
+  const cuerpo = { status: 'error', message: mensaje };
+  if (detalle) cuerpo.detalle = detalle;
+  res.status(codigo).json(cuerpo);
+}
+
+// Motivo corto y sin datos sensibles (solo el paso y el código HTTP), para
+// poder ver qué falló sin entrar a los logs de Vercel.
+function motivo(e) {
+  if (e && e.name === 'AbortError') return 'tiempo agotado esperando la respuesta';
+  return String((e && e.message) || 'error desconocido').slice(0, 120);
 }
 
 async function handler(req, res) {
@@ -187,7 +196,7 @@ async function handler(req, res) {
     res.status(200).end(mp3);
   } catch (e) {
     console.error('api/evangelio-voz', fecha, e && e.message);
-    error(res, 502, 'No se pudo generar el audio');
+    error(res, 502, 'No se pudo generar el audio', motivo(e));
   }
 }
 
