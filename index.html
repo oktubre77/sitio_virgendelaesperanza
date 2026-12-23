@@ -994,6 +994,9 @@
                 content: 'Pesebres vivientes el sábado 19, misa de Nochebuena el jueves 24 a las 19 hs en Virgen de la Esperanza y Navidad el viernes 25 a las 19 hs en Santa Clara.',
                 fullContent: '<p><strong>Tiempo de Navidad 2026</strong> en la <strong>Parroquia Virgen de la Esperanza</strong>.</p><p><strong>Sábado 19 de diciembre · Pesebres vivientes</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>19 hs:</strong> pesebre en la Capilla Santa Clara.</li><li><strong>20 hs:</strong> pesebre en Virgen de la Esperanza.</li></ul><p><strong>Jueves 24 de diciembre · Nochebuena</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>19 hs:</strong> misa en Virgen de la Esperanza.</li></ul><p><strong>Viernes 25 de diciembre · Navidad</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>19 hs:</strong> misa en la Capilla Santa Clara.</li></ul><p><strong>Viernes 1 de enero · Solemnidad de Santa María, Madre de Dios</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>19 hs:</strong> misa en la Capilla Santa Clara.</li></ul><p><strong>Martes 5 de enero · Solemnidad de la Epifanía del Señor (Noche de Reyes)</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>19 hs:</strong> misa en Virgen de la Esperanza.</li></ul><p><strong>Direcciones</strong></p><ul class="list-disc pl-5 space-y-1"><li><strong>Parroquia Virgen de la Esperanza:</strong> Arribeños 2466.</li><li><strong>Capilla Santa Clara:</strong> Albariños 2640.</li><li><strong>Casa de María:</strong> Adrián Luna 1977.</li></ul>',
                 image: '/avisos/tiempo-de-navidad-2026-horarios.jpeg',
+                // Va primero y resaltado hasta Navidad inclusive; despues vuelve al
+                // orden normal y sigue visible hasta Reyes.
+                destacadoHasta: '2026-12-25',
                 hasta: '2027-01-06'
             },
             {
@@ -1718,12 +1721,21 @@
             // 'desde' (opcional, INCLUSIVO) deja cargado un aviso que todavia no tiene
             // que verse, igual que en el banner.
             avisos = avisos.filter(a => (!a.hasta || a.hasta >= hoyAvisos) && (!a.desde || a.desde <= hoyAvisos));
+            // 'destacadoHasta' (opcional, INCLUSIVO) sube el aviso al primer lugar y lo
+            // resalta hasta esa fecha. Despues queda en su orden de siempre. El sort de
+            // JS es estable: entre destacados, y entre los demas, se respeta el orden
+            // del arreglo.
+            const esDestacado = a => !!a.destacadoHasta && a.destacadoHasta >= hoyAvisos;
+            avisos = avisos.slice().sort((a, b) => esDestacado(b) - esDestacado(a));
 
             avisosGrid.innerHTML = '';
 
             avisos.forEach(aviso => {
+                const destacado = esDestacado(aviso);
                 const card = document.createElement('div');
-                card.className = 'bg-crema-suave rounded-lg shadow-md overflow-hidden flex flex-col';
+                card.className = destacado
+                    ? 'relative bg-crema-suave rounded-lg shadow-xl overflow-hidden flex flex-col ring-4 ring-[#B08D57]'
+                    : 'bg-crema-suave rounded-lg shadow-md overflow-hidden flex flex-col';
 
                 const fallbackImage = './Misas.png';
                 const imageSrc = aviso.image && aviso.image.trim() ? aviso.image.trim() : fallbackImage;
@@ -1732,6 +1744,7 @@
                 const safeContent = escapeHtml(aviso.content || '');
 
                 card.innerHTML = `
+                    ${destacado ? '<span class="absolute top-3 left-3 z-10 bg-dorado-ocre text-white text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow">Destacado</span>' : ''}
                     <img src="${imageSrc}" alt="${safeTitle}"
                          onerror="this.onerror=null;this.src='${fallbackImage}'"
                          onload="if(this.naturalHeight>this.naturalWidth)this.classList.replace('object-cover','object-contain')"
