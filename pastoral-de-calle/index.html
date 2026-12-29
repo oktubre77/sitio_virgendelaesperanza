@@ -172,6 +172,42 @@
                 </div>
             </div>
             <div class="container mx-auto px-4 md:px-6">
+                <!-- AVISO DE TEMPORADA: arranca oculto y el script de abajo lo muestra solo
+                     hasta data-hasta (INCLUSIVO, fecha local de Argentina). Pasada esa
+                     fecha no aparece mas, aunque nadie se acuerde de sacarlo. Hasta
+                     data-ultima (inclusivo) dice cual es la ultima recorrida; despues,
+                     que estamos en pausa, y el dia data-hasta, que hoy volvemos. Para el proximo aviso: cambiar fechas y textos,
+                     o borrar este bloque y su script. -->
+                <div id="aviso-recorridas" hidden data-ultima="2026-12-30" data-hasta="2027-01-24"
+                     role="status"
+                     class="max-w-3xl mx-auto -mt-2 md:mt-0 mb-10 md:mb-12 border-l-4 border-dorado-ocre bg-crema-suave shadow-md rounded-r-lg px-5 py-4 md:px-7 md:py-5">
+                    <p class="text-xs uppercase tracking-widest text-dorado-ocre font-bold mb-1">Aviso</p>
+                    <p class="text-azul-profundo text-base md:text-xl font-semibold leading-snug" data-texto="antes">
+                        La última recorrida del año es el miércoles 30 de diciembre. Volvemos el domingo 24 de enero.
+                    </p>
+                    <p class="text-azul-profundo text-base md:text-xl font-semibold leading-snug" data-texto="pausa" hidden>
+                        Las recorridas están en pausa. Volvemos a salir el domingo 24 de enero.
+                    </p>
+                    <p class="text-azul-profundo text-base md:text-xl font-semibold leading-snug" data-texto="vuelta" hidden>
+                        Hoy, domingo 24 de enero, volvemos a salir.
+                    </p>
+                </div>
+                <script>
+                    (function () {
+                        var aviso = document.getElementById('aviso-recorridas');
+                        if (!aviso) return;
+                        // Fecha LOCAL (en-CA da AAAA-MM-DD), no UTC: con toISOString el
+                        // aviso cambiaria a las 21 hs del dia anterior en Argentina.
+                        var hoy = new Date().toLocaleDateString('en-CA');
+                        if (hoy > aviso.dataset.hasta) { aviso.remove(); return; }
+                        if (hoy > aviso.dataset.ultima) {
+                            aviso.querySelector('[data-texto="antes"]').hidden = true;
+                            var cual = hoy === aviso.dataset.hasta ? 'vuelta' : 'pausa';
+                            aviso.querySelector('[data-texto="' + cual + '"]').hidden = false;
+                        }
+                        aviso.hidden = false;
+                    })();
+                </script>
                 <blockquote class="max-w-3xl mx-auto text-center mb-10 md:mb-16">
                     <p class="font-serif text-lg md:text-2xl text-azul-profundo italic leading-relaxed">
                         «Porque tuve hambre, y me disteis de comer; tuve sed, y me disteis de beber; fui forastero, y me recogisteis.»
